@@ -209,7 +209,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .72em; margin-left: .04e
 @keyframes h2 { 0%, 60%, 100% { transform: none; opacity: .6; } 25% { transform: scale(.72); opacity: 1; } }
 
 /* ---------- награда ---------- */
-.rew { gap: 18px; animation: fade .25s both; }
+.rew { gap: 18px; animation: fade .25s both; } .rew.dark { background: rgba(10, 14, 42, .92); }
 @keyframes fade { from { opacity: 0; } }
 .word b { display: block; max-width: 88vw; padding: 14px 26px 22px; border-radius: 16px; background: var(--y); color: var(--ink); font: 900 clamp(34px, 13vw, 58px)/1 var(--fx); box-shadow: 0 0 0 4px var(--ink), inset 0 5px 0 rgba(255, 255, 255, .6), inset 0 -10px 0 var(--yd), 0 10px 0 4px rgba(10, 13, 38, .5); animation: drop .66s cubic-bezier(.6, 0, .9, .6) both; }
 @keyframes drop { from { transform: translateY(-90vh) rotate(-14deg); } to { transform: rotate(-2deg); } }
@@ -230,9 +230,9 @@ sup { font-size: .62em; line-height: 0; vertical-align: .72em; margin-left: .04e
 .ans .lockd { filter: none; animation: none; opacity: 1; transform: none; }
 .ans .good { --b: var(--g); --d: var(--gd); } .ans .bad { --b: #ff8a97; --d: #c93b4d; } .ans .dim { --b: #6673b4; --d: #48548f; color: #1b2456; } .ans .gone { --b: #35408a; --d: #2a3474; color: #5d6ab5; filter: none; animation: none; opacity: 1; }
 .ans .paw { box-shadow: 0 0 0 3px var(--ink), 0 0 0 7px var(--y), inset 0 -7px 0 var(--d); }
-.help { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.help button { display: flex; align-items: center; justify-content: center; gap: 6px; height: 42px; border-radius: 12px; background: rgba(16, 22, 58, .8); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .15); font: 900 17px/1 var(--fx); }
-.help svg { width: 23px; height: 23px; } .help [disabled] { opacity: .3; }
+.help { display: grid; grid-template-columns: 1.08fr .82fr 1.2fr; gap: 8px; }
+.help button { display: flex; align-items: center; justify-content: center; gap: 6px; height: 42px; border-radius: 12px; background: rgba(16, 22, 58, .8); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .15); font: 900 clamp(14px, 4.4vw, 17px)/1 var(--fx); white-space: nowrap; }
+.help svg { width: 23px; height: 23px; flex: none; } .help [disabled] { opacity: .3; }
 .why { padding: 15px 16px 16px; text-align: center; } .why .t { font-size: 32px; margin-bottom: 8px; } .why p { font-size: 16.5px; text-wrap: pretty; } .why em { display: block; margin-top: 8px; font-style: normal; font-size: 14.5px; color: #ff9aa6; }
 .why + .btn { margin-top: 10px; }
 @media (max-height: 700px) { .qz { gap: 8px; } .ans { gap: 8px; } .ans .btn { min-height: 43px; font-size: 16px; padding: 5px 12px 9px; } .qcard p { font-size: 18px; } .qcard p.sm { font-size: 16px; } .help button { height: 37px; } }
@@ -337,6 +337,24 @@ sup { font-size: .62em; line-height: 0; vertical-align: .72em; margin-left: .04e
 .fin .cr { font-size: 11px; color: #9fb0ea; margin: 6px 0 -4px; }
 @media (max-height: 700px) { .fin { gap: 7px; max-height: 82%; } .tick .hd { grid-template-columns: 66px 1fr; padding: 9px 12px 7px; } .tick .hd i { height: 66px; } .tick .hd b { font-size: 25px; } .tick .cd { padding: 8px 14px 9px; } .tick .bd { padding: 7px 12px 13px; } .tick .bd button { width: 33px; height: 33px; } .fin .big { min-height: 54px; font-size: 26px; } }
 
+/* ---------- админка с читами ---------- */
+.adm { gap: 13px; padding: 16px; }
+.adm > .t { font-size: 40px; } .adm > p { min-height: 2.7em; max-width: 340px; display: grid; align-content: center; font-size: 16px; line-height: 1.32; text-wrap: balance; } .adm p b { color: #ff8a97; }
+.chs { display: grid; gap: 9px; width: min(100%, 360px); padding: 3px 3px 5px; overflow-y: auto; scrollbar-width: none; touch-action: pan-y; } .chs::-webkit-scrollbar { display: none; }
+.chs button { display: grid; grid-template-columns: 1fr 58px; align-items: center; gap: 10px; padding: 9px 12px 13px 14px; border-radius: 14px; text-align: left; background: var(--night2); box-shadow: 0 0 0 3px var(--ink), inset 0 2px 0 rgba(255, 255, 255, .18), inset 0 -5px 0 #1c2766; }
+.chs span { font-size: 14px; line-height: 1.22; color: #cfd8ff; } .chs b { display: block; font: 900 21px/1.08 var(--fx); text-transform: uppercase; color: #fff; }
+.chs i { position: relative; height: 32px; border-radius: 16px; background: #131a4a; box-shadow: 0 0 0 3px var(--ink), inset 0 2px 0 rgba(0, 0, 0, .35); transition: background .15s; }
+.chs i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: #8fa0d8; box-shadow: inset 0 -4px 0 rgba(16, 22, 58, .28); transition: transform .16s cubic-bezier(.2, 1.5, .4, 1), background .15s; }
+.chs .on { background: var(--night3); } .chs .on i { background: var(--g); } .chs .on i::after { transform: translateX(26px); background: #fff; }
+.adm .end { width: min(100%, 360px); gap: 11px; } .adm .two { grid-template-columns: 1fr 1fr; } .adm .end .btn { width: 100%; min-height: 52px; } .adm .two .btn { padding: 6px 6px 12px; font-size: clamp(18px, 5.6vw, 22px); white-space: nowrap; }
+.go { display: grid; grid-template-columns: 1fr auto; gap: 13px; } .go .big:only-child { grid-column: 1 / -1; } .go .r { font-size: 23px; padding: 6px 15px 12px; border-radius: 16px; }
+.help button { position: relative; } .help b { position: absolute; right: -4px; top: -7px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--y); color: var(--ink); font: 900 15px/22px var(--fx); }
+.c-hint .ans [data-k="0"], .c-hint .grid9 [data-ok="1"]:not(.used) { box-shadow: 0 0 0 3px var(--ink), 0 0 0 7px var(--g), inset 0 -7px 0 var(--d) !important; }
+.c-hint .cap [data-ok="1"], .c-hint .sus [data-ok="1"] { box-shadow: 0 0 0 5px var(--g) !important; }
+@media (max-height: 640px) { .adm { gap: 8px; padding: 10px 14px; } .adm > .t { font-size: 29px; } .adm > p { font-size: 14px; } .chs { gap: 7px; } .chs button { padding: 6px 10px 10px 12px; } .chs b { font-size: 18px; } .chs span { font-size: 12px; } .chs i { height: 28px; } .chs i::after { width: 22px; height: 22px; } .chs .on i::after { transform: translateX(30px); } .adm .btn { min-height: 44px; padding-bottom: 11px; } .go .r { font-size: 19px; } }
+/* совсем низкий экран: награда с пятью словами должна влезать целиком */
+@media (max-height: 520px) { .rew { gap: 10px; padding: 12px 18px; } .rew .t { font-size: 32px !important; } .word b { padding: 9px 20px 14px; font-size: clamp(28px, 10vw, 38px); } .stats div { padding: 6px 8px 7px; } .stats svg { width: 20px; height: 20px; } .stats b { font-size: 21px; } .rew p { font-size: 15px; } .rew .btn { margin-top: 0 !important; } }
+
 </style>
 </head>
 <body>
@@ -352,7 +370,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .72em; margin-left: .04e
 <noscript>Для игры нужен JavaScript.</noscript>
 <script>
 'use strict';
-const PACKS = {"fx": "86eae58f", "m-sneak": "424a5741", "m-lobby": "47dd2272", "m-run": "477af2e6", "m-quiz": "df6914da", "m-safe": "1246f081", "m-fight": "d079f946", "m-boss": "5e128f82", "m-party": "88593a71", "v-intro": "5637b0f0", "v-main": "ccc4ca0d", "v-obby": "4e2ca79a", "v-quiz": "e832fd33", "v-safe": "fd6f2c2a", "v-arena": "2bacd707", "v-finale": "d73db9ed"}; // наборы записей и отпечатки их содержимого
+const PACKS = {"fx": "86eae58f", "m-sneak": "424a5741", "m-lobby": "47dd2272", "m-run": "477af2e6", "m-quiz": "df6914da", "m-safe": "1246f081", "m-fight": "d079f946", "m-boss": "5e128f82", "m-party": "88593a71", "v-intro": "5637b0f0", "v-main": "731c55be", "v-obby": "482c56c8", "v-quiz": "e71d0fcb", "v-safe": "45827fd4", "v-arena": "2bacd707", "v-finale": "d73db9ed"}; // наборы записей и отпечатки их содержимого
 /*
  * НАСТРОЙКИ ПОДАРКА — всё, что может захотеться поменять, лежит здесь.
  * После правки выполнить: python3 build.py
@@ -392,7 +410,9 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const irnd = (a, b) => Math.floor(rnd(a, b + 1));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const hyp = Math.hypot;
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/* Ожидание в сценариях уровней: на паузе время стоит */
+const wait = async (ms) => { await sleep(ms); while (Game.paused) await sleep(80); };
 
 function shuffle(a) {
     const r = a.slice();
@@ -467,7 +487,7 @@ const Store = {
         nick: 'Лиля',
         intro: false, dressed: false, sound: true,
         lv: { obby: null, quiz: null, safe: null, arena: null },
-        gems: [], cp: {}, gift: false, time: 0, tries: 0, badges: {},
+        gems: [], cp: {}, gift: false, time: 0, tries: 0, badges: {}, cheat: {},
     }),
     d: null,
     load() {
@@ -489,6 +509,9 @@ const Store = {
         this.save();
     },
 };
+
+/* Включён ли чит. Само меню — в 14-cheats.js */
+const cheat = (k) => !!(Store.d && Store.d.cheat[k]);
 
 /*
  * G — маленький WebGL2-движок «мир из кубиков».
@@ -1598,7 +1621,7 @@ function boom(i, b) {
 
 /*
  * Герой. Ноль — между ступнями, лицом к +Z.
- * p: { t, run, ph, air, dance, cheer, boom, face, sway, aim, hold, wave, sit }
+ * p: { t, run, ph, air, dance, cheer, boom, face, sway, aim, hold, wave, sit, big — размер головы с читом }
  */
 function hero(L, p) {
     const t = p.t, skin = LOOK.skin[L.skin], f = LOOK.fit[L.fit], hc = LOOK.hairC[L.hairC];
@@ -1658,6 +1681,7 @@ function hero(L, p) {
     }
     // голова
     G.push(); G.move(0, 1.98, 0); boom(0, p.boom); G.rz(headZ); G.rx(headX + (p.look || 0));
+    if (cheat('head')) { const k = p.big || 1.65; G.move(0, (k - 1) * 0.4, 0); G.scale(k); }
     G.box(0, 0, 0, 0.94, 0.82, 0.84, skin, { o: 0.034, r: 0.18 });
     let ex = p.face || 'n';
     if (ex === 'n' && (t % 3.7 < 0.13 || t % 5.9 < 0.1)) ex = 'blink';
@@ -2977,7 +3001,8 @@ function codeStrip(open, fresh = -1) {
 
 Scenes.lobby = {
     env: G.makeEnv({ ...ENV_NIGHT, shR: 8, focus: [0, 0.5, 0] }),
-    enter() {
+    /* prize — уровень только что пропущен читом: сразу показываем награду */
+    enter({ prize } = {}) {
         const n = doneCount(), d = Store.d, all = n === 4;
         Object.assign(this, { t: 0, dance: 0, cat: 0, taps: 0, n });
         Snd.music('lobby');
@@ -2989,7 +3014,7 @@ Scenes.lobby = {
                 ${codeStrip(d.gift ? 5 : n)}
                 <div class="road">${LEVELS.map((l, i) => `<button data-i="${i}" class="${i < n ? 'ok' : i === n ? 'cur' : 'no'}"><i>${i < n ? I.check : i === n ? i + 1 : I.lock}</i><span>${l.n}</span></button>`).join('')}<button data-i="4" class="${d.gift ? 'ok' : all ? 'cur' : 'no'} gf"><i>${I.gift}</i><span>Подарок</span></button></div>
                 <p class="desc">${all ? (d.gift ? 'Икс найден, код собран. Можно перепройти любой уровень.' : 'Все куски кода у тебя. Осталось открыть подарок.') : `<b>Уровень ${n + 1}. ${cur.n}.</b> ${cur.d}`}</p>
-                <button class="btn y big stud pulse" id="play">${all ? (d.gift ? 'Мой код' : 'Открыть подарок') : 'Играть'}</button>
+                <div class="go"><button class="btn y big stud pulse" id="play">${all ? (d.gift ? 'Мой код' : 'Открыть подарок') : 'Играть'}</button>${all ? '' : '<button class="btn r" id="cheats">Читы</button>'}</div>
             </div>`);
         $('.top', e).append(UI.soundBtn());
         const start = (i) => {
@@ -3001,25 +3026,28 @@ Scenes.lobby = {
         const go = async (name, i) => { Voice.stop(); await Pack.want(packs(i), 3000); if (Game.scene === this) Game.go(name); };
         UI.tap($('#play', e), () => start(all ? 4 : n));
         UI.tap($('#look', e), () => Game.go('editor'));
+        UI.tap($('#cheats', e), () => { this.adm = Cheats.open(); });
         e.querySelectorAll('.road button').forEach((b) => UI.tap(b, () => start(+b.dataset.i)));
         $('#poke', e).addEventListener('click', (ev) => this.poke(ev));
+        Pack.want(['m-lobby', 'v-main', ...packs(all ? 4 : n)]); // пока она в лобби, подгружаем голос и музыку следующего уровня
+        if (prize !== undefined) { reward(prize, true, [[I.bulb, '100%', 'хитрости'], [I.clock, '0:01', 'время'], [I.skull, 0, 'нокаутов']], 'Уровень пропущен. Икс всё видел, но доказать не может.'); $('#top .rew').classList.add('dark'); return; }
         // объявление уровня — один раз за посещение страницы
         const here = () => Game.scene === this, tell = all ? $('.desc', e).textContent : `@lv${n}`;
         const announce = () => { if (here() && !told.has(tell) && Voice.say(tell)) told.add(tell); };
         // реплика Кеши — один раз на каждый этап
         setTimeout(async () => {
             await Pack.want(['v-main'], 2500);
+            await this.adm; // открыла читы раньше, чем заговорил Кеша, — он подождёт
             if (!here()) return;
             if (!d.gift && d.cp.cat !== n && CONFIG.cat[n]) {
                 d.cp.cat = n; Store.save();
                 const [a, b] = CONFIG.cat[n];
                 await UI.say([{ w: 'cat', t: a, s: a === '…' ? '' : 'meow', auto: 750 }, { w: 'cat', t: b }]);
                 await wait(250);
+                await this.adm;
             }
             announce();
         }, 700);
-        // пока она в лобби, подгружаем голос и музыку следующего уровня
-        Pack.want(['m-lobby', 'v-main', ...packs(all ? 4 : n)]);
     },
     poke(ev) {
         const r = $('#app').getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
@@ -3090,11 +3118,58 @@ function reward(i, first, stats, note) {
     UI.tap($('.btn', e), () => Game.go('lobby'));
 }
 
+/* Админка Икса: читы. Открывается в лобби и на паузе, выбор хранится вместе с прогрессом. */
+const CHEATS = [
+    { k: 'fly', n: 'Прыжки в воздухе', d: 'В обби, сколько угодно подряд', x: 'Прыгать по воздуху? Ньютон этого не одобрит!' },
+    { k: 'god', n: 'Бессмертие', d: 'Лава, лазеры и ошибки не страшны', x: 'Бессмертие?! Мне такого не выдавали!' },
+    { k: 'hint', n: 'Шпаргалка', d: 'Верный ответ светится зелёным', x: 'Шпаргалка?! А совесть? Ладно, мне и самому интересно.' },
+    { k: 'pow', n: 'Суперсила', d: 'Урон на арене втрое больше', x: 'Суперсила? Может, я сразу сдамся?' },
+    { k: 'head', n: 'Большая голова', d: 'Пользы ноль, зато смешно', x: 'Отличная голова. Почти как моя!' },
+];
+const ADMIN = { hi: 'Эй! Кто пустил тебя в мою админку?!', off: 'Выключаешь? Уважаю.' };
+
+const Cheats = {
+    /* Подсветка верных ответов в шоу и сейфе сделана стилями: класс на всей игре */
+    apply() {
+        $('#app').classList.toggle('c-hint', cheat('hint'));
+        if (Game.scene && Game.scene.repaint) Game.scene.repaint();
+    },
+
+    /* inLevel — открыли посреди уровня, тогда его можно пропустить. Обещает true, если она так и решила */
+    open(inLevel) {
+        return new Promise((done) => {
+            const e = el('div', 'shade adm', `<div class="t r pop">Админка</div><p></p><div class="chs scroll">${CHEATS.map((c, i) => `<button class="in" data-k="${c.k}" style="animation-delay:${0.05 + i * 0.05}s"><span><b>${c.n}</b>${c.d}</span><i></i></button>`).join('')}</div>`);
+            const say = (t) => { const p = $('p', e); p.innerHTML = `<b>ИКС:</b> «${t}»`; p.classList.remove('pop2'); void p.offsetWidth; p.classList.add('pop2'); Voice.say(t); };
+            const paint = () => e.querySelectorAll('.chs button').forEach((b) => { const on = cheat(b.dataset.k); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+            e.querySelectorAll('.chs button').forEach((b) => UI.tap(b, () => {
+                const c = CHEATS.find((x) => x.k === b.dataset.k), on = !cheat(c.k);
+                Store.d.cheat[c.k] = on ? 1 : 0;
+                Store.save();
+                Snd.play(on ? 'ready' : 'tap');
+                this.apply(); paint();
+                say(on ? c.x : ADMIN.off);
+            }, ''));
+            const row = el('div', `end ${inLevel ? 'two' : ''}`), close = (skip) => { e.remove(); Voice.stop(); done(skip); };
+            const add = (cls, text, skip) => { const b = el('button', `btn ${cls}`, text); UI.tap(b, () => close(skip)); row.append(b); };
+            if (inLevel) add('n', 'Скип уровня', true);
+            add('y', 'Готово', false);
+            e.append(row);
+            $('#top').append(e);
+            paint();
+            say(ADMIN.hi);
+        });
+    },
+};
+
 /*
  * Карта обби. Вперёд — это −Z. y у платформ — высота ВЕРХНЕЙ грани.
  * Чистые данные без DOM и WebGL: проходимость проверяет tests/obby.test.cjs.
  */
-const PHYS = { v: 6.8, acc: 64, air: 42, g: 30, gf: 38, j: 11.8, hw: 0.32, h: 1.9, coy: 0.11, buf: 0.14, step: 0.32, pad: 17.6 };
+/*
+ * Физика нарочно добрая: второй прыжок в воздухе (j2), прыжок засчитывается чуть позже края (coy) и чуть раньше
+ * приземления (buf), край держит с запасом (grip), а если не хватило самой малости — герой сам запрыгивает (climb).
+ */
+const PHYS = { v: 6.2, acc: 64, air: 48, g: 26, gf: 30, j: 11.2, j2: 10.6, hw: 0.32, grip: 0.24, h: 1.9, coy: 0.2, buf: 0.2, step: 0.32, climb: 1.2, pad: 16.8, fade: 1.25, crack: 1 };
 
 /* Пары для стеклянного моста: [вопрос, верно, неверно, пояснение] */
 const GLASS = [
@@ -3133,76 +3208,74 @@ function buildObby(rand = Math.random) {
     cps.push({ x: 0, y: 0, z: 1.6, name: STAGES[0], z1: z });
     gem(0, 0.9, -0.8); gem(0, 0.9, -2.6);
 
-    // 1. прыг-скок
-    [[2.0, 2.8, 0, 0.2, 2.8], [2.1, 2.5, 1.5, 0.6, 2.5], [2.2, 2.4, -0.5, 1.1, 2.4], [2.3, 2.2, 1.1, 1.6, 2.2], [2.3, 2.1, -0.5, 2.1, 2.1]].forEach(([g, d, x, dy, w], i) => {
+    // 1. прыг-скок: все платформы заходят на середину, можно бежать прямо
+    [[1.3, 3.8, 0, 0.1, 4.2], [1.5, 3.6, 0.7, 0.4, 4], [1.6, 3.6, -0.5, 0.8, 4], [1.7, 3.4, 0.6, 1.2, 3.8], [1.7, 3.4, -0.3, 1.6, 3.8]].forEach(([g, d, x, dy, w], i) => {
         const s = next(g, d, { w, x, y: dy, c: C[i] });
-        if (i < 4) gem(x, dy + (i % 2 ? 0.9 : 2.1), s.z + (i % 2 ? 0 : d / 2 + g / 2));
+        if (i < 4) gem(x, dy + (i % 2 ? 0.9 : 2), s.z + (i % 2 ? 0 : d / 2 + g / 2));
     });
-    y = 2.4;
-    check(2.0, STAGES[1]);
+    y = 1.8;
+    check(1.6, STAGES[1]);
 
     // 2. лава
-    const L = next(1.5, 18.5, { w: 5, c: '#8a93b8' });
+    const L = next(1.3, 20, { w: 5.8, c: '#8a93b8' });
     const lz = (o) => L.z + L.d / 2 - o;
-    const bar = (o, x, w, h, d = 0.6) => lava.push({ x, y: y + h / 2, z: lz(o), w, h, d });
-    bar(3.4, 0, 5, 0.45); gem(0, y + 1.9, lz(3.4));
-    bar(6.6, -1.35, 2.3, 1.7, 1); gem(1.6, y + 0.9, lz(6.6));
-    bar(9.4, 1.35, 2.3, 1.7, 1); gem(-1.6, y + 0.9, lz(9.4));
-    bar(12.6, 0, 5, 0.45); bar(15.9, 0, 5, 0.45); gem(0, y + 0.9, lz(14.2));
-    check(1.5, STAGES[2]);
+    const bar = (o, x, w, h, d = 0.5) => lava.push({ x, y: y + h / 2, z: lz(o), w, h, d });
+    bar(4.2, 0, 5.8, 0.36); gem(0, y + 1.8, lz(4.2));
+    bar(8.6, -1.75, 2.3, 1.5, 0.8); gem(1.2, y + 0.9, lz(8.6));
+    bar(12.6, 1.75, 2.3, 1.5, 0.8); gem(-1.2, y + 0.9, lz(12.6));
+    bar(16.6, 0, 5.8, 0.36); gem(0, y + 1.8, lz(16.6));
+    check(1.3, STAGES[2]);
 
     // 3. движущиеся платформы
     const M = { k: 'move', h: 0.5, c: '#ffcf1f' };
-    next(1.9, 2.7, { ...M, w: 2.7, ax: 1.9, sp: 1.15, ph: 0 }); gem(0, y + 1, z + 1.35);
-    next(1.9, 2.3, { w: 2.3, x: 0, c: C[4] });
-    next(4.1, 2.7, { ...M, w: 2.7, az: 2.4, sp: 1.05, ph: 1.5 }); gem(0, y + 2, z + 3.4);
-    z -= 2.2;
-    next(1.9, 2.3, { w: 2.3, x: 0, c: C[0] });
-    next(1.6, 2.7, { ...M, w: 2.7, ay: 1.5, sp: 1.1, ph: -1.2, y: y + 1.5 }); gem(0, y + 4, z + 1.35);
-    y += 3;
+    next(1.4, 3.6, { ...M, w: 3.6, ax: 1.2, sp: 0.85, ph: 0 }); gem(0, y + 1, z + 1.8);
+    next(1.4, 3.4, { w: 3.8, c: C[4] });
+    next(2.8, 3.6, { ...M, w: 3.6, az: 1.4, sp: 0.8, ph: 1.5 }); gem(0, y + 2, z + 3.6);
+    z -= 1.3;
+    next(1.5, 3.4, { w: 3.8, c: C[0] });
+    next(1.3, 3.6, { ...M, w: 3.6, ay: 1.1, sp: 0.9, ph: -1.2, y: y + 1.1 }); gem(0, y + 3.2, z + 1.8);
+    y += 2.2;
     gem(1.4, y + 0.9, z - 2.6);
-    check(1.6, STAGES[3]);
+    check(1.4, STAGES[3]);
 
-    // 4. стеклянный мост
+    // 4. стеклянный мост: неверная плитка сначала трескается, и с неё можно успеть перескочить
     const all = GLASS.slice(), set = [];
     while (set.length < 5) set.push(all.splice(Math.floor(rand() * all.length), 1)[0]);
-    z -= 0.2;
     set.forEach((q, i) => {
-        const left = rand() < 0.5, zz = z - 1.5 - 1.15;
-        const pair = [-1, 1].map((s) => add({ k: 'glass', x: s * 1.6, z: zz, y, w: 2.6, d: 2.3, h: 0.2, row: i, good: (s < 0) === left, t: (s < 0) === left ? q[1] : q[2] }));
+        const left = rand() < 0.5, zz = z - 1.1 - 1.45;
+        const pair = [-1, 1].map((s) => add({ k: 'glass', x: s * 1.7, z: zz, y, w: 3, d: 2.9, h: 0.2, row: i, good: (s < 0) === left, t: (s < 0) === left ? q[1] : q[2], cr: 0 }));
         rows.push({ q: q[0], why: q[3], z: zz, a: pair, l: pair[0].t, r: pair[1].t, done: false });
-        z = zz - 1.15;
+        z = zz - 1.45;
     });
-    gem(-1.4, y + 0.9, z - 3.4); gem(1.4, y + 0.9, z - 3.4);
-    check(1.5, STAGES[4]);
+    gem(-1.4, y + 0.9, z - 3); gem(1.4, y + 0.9, z - 3);
+    check(1.1, STAGES[4]);
 
     // 5. вертушки
-    [[3.1, 1.55, 2, 0], [3.1, -1.75, 2, 1], [3.1, 1.25, 4, 0.5]].forEach(([r, sp, arms, a], i) => {
-        const s = next(1.5, r * 2, { k: 'disc', w: r * 2, r, c: C[(i * 2) % 6], h: 0.9 });
-        spins.push({ x: 0, y, z: s.z, L: r - 0.15, sp, arms, a });
+    [[3.4, 0.95, 0], [3.3, -1.15, 1], [3.2, 1.35, 0.5]].forEach(([r, sp, a], i) => {
+        const s = next(1.1, r * 2, { k: 'disc', w: r * 2, r, c: C[(i * 2) % 6], h: 0.9 });
+        spins.push({ x: 0, y, z: s.z, L: r - 0.15, sp, arms: 2, a });
         gem(i % 2 ? -1.9 : 1.9, y + 0.9, s.z);
         if (i === 1) gem(0, y + 2.3, s.z);
     });
-    check(1.5, STAGES[5]);
+    check(1.1, STAGES[5]);
 
-    // 6. исчезающие плитки
-    [0, 0, 1.95, 1.95, 0, -1.95, -1.95, 0, 0, 0].forEach((x, i, arr) => {
-        const side = i && arr[i - 1] !== x && i !== 0;
-        if (side) z += 1.75; // шаг вбок — в том же ряду
-        next(i ? 0.22 : 0.9, 1.75, { k: 'fade', w: 1.75, x, h: 0.35, c: ['#ff5a5a', '#ff9f3b', '#ffd93b', '#7ade5a', '#3bc9b8', '#3ba0ff', '#6b6bff', '#a85bff', '#ff5bd0', '#ff5a8a'][i], t: 0 });
-        if (i === 2 || i === 4 || i === 6 || i === 8) gem(x, y + 0.9, z + 0.87);
+    // 6. исчезающие плитки, на полпути — твёрдый островок
+    const tint = ['#ff5a5a', '#ff9f3b', '#ffd93b', '#7ade5a', '#3bc9b8', '#3ba0ff', '#6b6bff', '#ff5bd0'];
+    [0, 1, 1.3, 0.3, 0, -1, -1.3, -0.3].forEach((x, i) => {
+        next(i === 4 ? 0.9 : i ? 0.3 : 0.9, 2.4, { k: 'fade', w: 2.5, x, h: 0.35, c: tint[i], t: 0 });
+        if (i % 2) gem(x, y + 0.9, z + 1.2);
+        if (i === 3) next(0.9, 2.8, { w: 3.6, c: '#f3f7ff', snow: 1 });
     });
-    check(1.2, STAGES[6]);
+    check(0.9, STAGES[6]);
 
     // 7. батуты
-    const pad = (s) => { s.pad = { x: s.x, z: s.z - s.d / 2 + 1.1 }; };
-    pad(next(1.5, 3.6, { w: 3.6, c: C[3] }));
-    y += 4.2;
-    gem(0, y + 1.2, z - 1.0);
-    const b2 = next(2.2, 4, { w: 3.6, c: C[1] }); pad(b2); gem(0, y + 0.9, b2.z + 1);
-    y += 4.2;
-    gem(0, y + 1.2, z - 1.0);
-    const F = next(2.4, 10, { w: 9, c: '#f3f7ff', snow: 1, cp: cps.length, fin: 1 });
+    next(1.3, 4.6, { w: 4.6, c: C[3], pad: 1 }); // батут во всю платформу: целиться не надо
+    y += 3.6;
+    gem(0, y + 1.6, z - 0.9);
+    const b2 = next(1.7, 4.6, { w: 4.6, c: C[1], pad: 1 }); gem(0, y + 0.9, b2.z + 1.4);
+    y += 3.6;
+    gem(0, y + 1.6, z - 0.9);
+    const F = next(1.7, 10, { w: 9, c: '#f3f7ff', snow: 1, cp: cps.length, fin: 1 });
     cps.push({ x: 0, y, z: F.z + 3.6, name: STAGES[7], z1: z });
     const fin = { x: 0, y, z: F.z - 1.4 };
     return { solids, lava, spins, gems, cps, rows, fin, len: 5 - z };
@@ -3224,6 +3297,9 @@ const SKY = [
     { top: '#0c1145', hor: '#4b4fc4', bot: '#3a3ea6', sun: [1.15, 1.12, 1.4], up: [0.48, 0.54, 0.92], dn: [0.3, 0.26, 0.48], st: 1 },
 ];
 
+const NET = 'Перевод: я постелил внизу батут. Не благодари.';
+const SHIELD = 1.8; // сколько секунд ничего не страшно после возрождения
+
 Scenes.obby = {
     pausable: true,
     env: G.makeEnv({ sun: [0.28, 0.95, 0.32], fog0: 34, fog1: 88, shR: 11, focus: [0, 0, 0] }),
@@ -3233,12 +3309,13 @@ Scenes.obby = {
         this.map = buildObby();
         this.cp = clamp(d.cp.obby || 0, 0, this.map.cps.length - 2);
         this.t = 0; this.lt = 0; this.time = d.cp.obbyT || 0; this.falls = d.cp.obbyF || 0; this.stuck = 0; this.laugh = 0; this.state = 'play';
+        this.back = null; this.net = false; this.held = false;
         this.lines = shuffle(FALLS); this.trail = []; this.hint = this.cp ? 9 : 0; this.combo = 0; this.comboT = 0; this.winT = 0;
         this.got = new Set(d.gems); this.bar = null; this.qid = -1; this.gy = undefined;
-        this.p = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, on: null, coy: 0, buf: 0, yaw: Math.PI, ph: 0, run: 0, dead: 0, shield: 0, sway: 0, stepT: 0 };
+        this.p = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, on: null, coy: 0, buf: 0, air: 0, yaw: Math.PI, ph: 0, run: 0, dead: 0, shield: 0, sway: 0, stepT: 0 };
         for (let i = 0; i < this.map.rows.length; i++) if (this.cp > 4) this.map.rows[i].done = true;
         this.spawn(true);
-        this.cam = { x: this.p.x, y: this.p.y + 5, z: this.p.z + 10 };
+        this.cam = { x: this.p.x, y: this.p.y + 6.7, z: this.p.z + 10 };
         Snd.music('run');
 
         const e = this.e = UI.show(`
@@ -3253,19 +3330,20 @@ Scenes.obby = {
         this.pad = makeStick('l');
         const z = el('div', 'zone rr'), j = el('div', 'jump', I.up);
         $('#pads').append(z, j);
-        z.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Snd.unlock(); this.press(); j.classList.add('down'); });
-        for (const n of ['pointerup', 'pointercancel', 'pointerleave']) z.addEventListener(n, () => j.classList.remove('down'));
+        const hold = (on) => { this.held = on; j.classList.toggle('down', on); };
+        z.addEventListener('pointerdown', (ev) => { ev.preventDefault(); Snd.unlock(); this.press(); hold(true); });
+        for (const n of ['pointerup', 'pointercancel', 'pointerleave']) z.addEventListener(n, () => hold(false));
         z.addEventListener('contextmenu', (ev) => ev.preventDefault());
-        this.key = (ev) => { if (ev.code === 'Space' && !ev.repeat) this.press(); };
-        addEventListener('keydown', this.key);
+        this.key = (ev) => { if (ev.code !== 'Space' || ev.repeat) return; this.held = ev.type === 'keydown'; if (this.held) this.press(); };
+        for (const n of ['keydown', 'keyup']) addEventListener(n, this.key);
         this.hud();
         setTimeout(() => { if (Game.scene === this && this.state === 'play') UI.banner(this.cp ? `Чекпоинт ${this.cp}` : 'Обби', this.map.cps[this.cp].name); }, 500);
         if (!this.cp) {
-            this.tip = el('div', 'tips', '<div><i class="h1"></i>Левый палец<br><b>бежит</b></div><div><i class="h2"></i>Правый палец<br><b>прыгает</b></div>');
+            this.tip = el('div', 'tips', '<div><i class="h1"></i>Левый палец<br><b>бежит</b></div><div><i class="h2"></i>Правый палец<br><b>прыгает</b><br>И в воздухе тоже</div>');
             $('#top').append(this.tip);
         }
     },
-    leave() { removeEventListener('keydown', this.key); },
+    leave() { for (const n of ['keydown', 'keyup']) removeEventListener(n, this.key); },
 
     at(z) { return clamp((1.6 - z) / (1.6 - this.map.fin.z), 0, 1); },
     press() { this.p.buf = PHYS.buf; },
@@ -3275,16 +3353,27 @@ Scenes.obby = {
     },
 
     spawn(first) {
-        const c = this.map.cps[this.cp], p = this.p;
-        Object.assign(p, { x: c.x, y: c.y, z: c.z, vx: 0, vy: 0, vz: 0, on: null, dead: 0, buf: 0, shield: first ? 0 : 1.4, yaw: Math.PI });
+        const c = this.home(), p = this.p;
+        Object.assign(p, { x: c.x, y: c.y, z: c.z, vx: 0, vy: 0, vz: 0, on: null, dead: 0, buf: 0, shield: first ? 0 : SHIELD, yaw: Math.PI });
         this.trail.length = 0;
         for (const s of this.map.solids) if (s.k === 'fade') { s.t = 0; s.off = 0; }
         if (!first) { Snd.play('pop'); FX.ring(c.x, c.y + 0.06, c.z, 1.6, '#35c9ff'); }
     },
 
+    /* Последнее надёжное место. После падения возвращаемся сюда, а не к началу участка */
+    mark() {
+        const p = this.p, s = p.on, m = 0.75;
+        if (!s || p.dead || !(s.k === 'plat' || s.k === 'disc' || (s.k === 'glass' && s.good))) return;
+        const q = { x: clamp(p.x, s.x - s.w / 2 + m, s.x + s.w / 2 - m), y: s.y, z: clamp(p.z, s.z - s.d / 2 + m, s.z + s.d / 2 - m) };
+        if (s.k === 'disc') { const l = hyp(q.x - s.x, q.z - s.z), k = Math.min(1, (s.r - m) / (l || 1)); q.x = s.x + (q.x - s.x) * k; q.z = s.z + (q.z - s.z) * k; }
+        if (this.map.lava.some((l) => Math.abs(q.z - l.z) < l.d / 2 + 1.2 && Math.abs(q.x - l.x) < l.w / 2 + 0.8)) return;
+        this.back = q;
+    },
+    home() { return this.back || this.map.cps[this.cp]; },
+
     die() {
         const p = this.p;
-        if (p.dead || this.state !== 'play' || p.shield > 0.9) return;
+        if (p.dead || this.state !== 'play' || p.shield > 0) return;
         p.dead = 0.001;
         this.falls++; this.stuck++; this.laugh = 1.6;
         Store.d.cp.obbyF = this.falls;
@@ -3293,8 +3382,10 @@ Scenes.obby = {
         buzz(40);
         G.cam.shake = 0.18;
         this.hud();
-        if (this.falls % 2 || this.stuck > 1) setTimeout(() => { if (Game.scene === this && this.state === 'play') UI.toast(this.lines[this.falls % this.lines.length]); }, 520); // после «ой!»
-        if (this.stuck >= 5) $('#skip', this.e).hidden = false;
+        const help = this.stuck === 3; // третье падение на участке — Кеша стелит внизу батут
+        if (help) this.net = true;
+        if (help || this.falls % 2) setTimeout(() => { if (Game.scene === this && this.state === 'play') UI.toast(help ? NET : this.lines[this.falls % this.lines.length]); }, 520); // после «ой!»
+        if (this.stuck >= 2) $('#skip', this.e).hidden = false;
     },
 
     /* Застряла — пропускаем участок бесплатно, без осуждения */
@@ -3302,6 +3393,7 @@ Scenes.obby = {
         if (this.state !== 'play') return;
         $('#skip', this.e).hidden = true;
         this.reach(this.cp + 1);
+        this.back = null;
         this.p.dead = 0;
         this.spawn();
         UI.toast('Стейдж пропущен. Икс делает вид, что не видел.');
@@ -3309,7 +3401,7 @@ Scenes.obby = {
 
     reach(i) {
         if (i <= this.cp) return;
-        this.cp = i; this.stuck = 0;
+        this.cp = i; this.stuck = 0; this.net = false;
         $('#skip', this.e).hidden = true;
         const c = this.map.cps[i];
         Store.d.cp.obby = i; Store.d.cp.obbyT = this.time;
@@ -3321,17 +3413,20 @@ Scenes.obby = {
     },
 
     /* ---------- физика ---------- */
-    over(s) {
+    /* m — запас: приземлиться и устоять можно чуть дальше края */
+    over(s, m = 0) {
         const p = this.p;
         if (s.off) return false;
-        if (s.k === 'disc') return hyp(p.x - s.x, p.z - s.z) < s.r + 0.18;
-        return Math.abs(p.x - s.x) < PHYS.hw + s.w / 2 && Math.abs(p.z - s.z) < PHYS.hw + s.d / 2;
+        if (s.k === 'disc') return hyp(p.x - s.x, p.z - s.z) < s.r + 0.18 + m;
+        return Math.abs(p.x - s.x) < PHYS.hw + m + s.w / 2 && Math.abs(p.z - s.z) < PHYS.hw + m + s.d / 2;
     },
     side(ax) {
         const p = this.p;
         for (const s of this.near) {
-            if (!this.over(s) || p.y >= s.y - 0.001 || p.y + PHYS.h <= s.y - s.h) continue;
-            if (s.y - p.y <= PHYS.step && p.vy <= 2) { p.y = s.y; continue; }
+            const up = s.y - p.y;
+            if (!this.over(s) || up <= 0.001 || p.y + PHYS.h <= s.y - s.h) continue;
+            if (up <= PHYS.step && p.vy <= 2) { p.y = s.y; continue; }
+            if (up <= PHYS.climb && p.vy <= 2 && !p.on) p.vy = Math.sqrt(2 * PHYS.g * (up + 0.3)); // чуть-чуть не допрыгнула — подтянется
             if (s.k === 'disc') { const dx = p.x - s.x, dz = p.z - s.z, l = hyp(dx, dz) || 1; p.x = s.x + (dx / l) * (s.r + 0.19); p.z = s.z + (dz / l) * (s.r + 0.19); continue; }
             if (ax === 'x') { p.x = s.x + Math.sign(p.x - s.x) * (PHYS.hw + s.w / 2 + 0.001); p.vx = 0; } else { p.z = s.z + Math.sign(p.z - s.z) * (PHYS.hw + s.d / 2 + 0.001); p.vz = 0; }
         }
@@ -3345,16 +3440,22 @@ Scenes.obby = {
                 s.dx = x - s.x; s.dy = y - s.y; s.dz = z - s.z; s.x = x; s.y = y; s.z = z;
             } else if (s.k === 'fade' && s.t) {
                 s.t += dt;
-                if (!s.off && s.t > 0.62) { s.off = 1; Snd.play('land'); }
-                if (s.off && s.t > 3) { s.off = 0; s.t = 0; }
-            }
+                if (!s.off && s.t > K.fade) { s.off = 1; Snd.play('land'); }
+                if (s.off && s.t > K.fade + 2) { s.off = 0; s.t = 0; }
+            } else if (s.cr && !s.off && (s.cr += dt) > K.crack) this.shatter(s);
         }
         if (p.on && p.on.k === 'move') { p.x += p.on.dx; p.y += p.on.dy; p.z += p.on.dz; }
         const k = (p.on ? K.acc : K.air) * dt;
         p.vx += clamp(ix * K.v - p.vx, -k, k);
         p.vz += clamp(iz * K.v - p.vz, -k, k);
         p.buf -= dt; p.coy -= dt;
-        if (p.buf > 0 && p.coy > 0) { p.vy = K.j; p.buf = 0; p.coy = 0; p.on = null; Snd.play('jump'); }
+        // второй прыжок ждёт, пока от него будет толк: иначе он гасил бы взлёт с батута
+        if (p.buf > 0 && (p.coy > 0 || (p.vy < K.j2 && (p.air > 0 || cheat('fly'))))) {
+            const air = p.coy <= 0;
+            if (air) { p.air--; FX.ring(p.x, p.y + 0.1, p.z, 1.2, '#ffffff', 0.3); }
+            p.vy = air ? K.j2 : K.j; p.buf = 0; p.coy = 0; p.on = null;
+            Snd.play('jump');
+        }
         p.vy = Math.max(p.vy - (p.vy > 0 ? K.g : K.gf) * dt, -27);
         p.x += p.vx * dt; this.side('x');
         p.z += p.vz * dt; this.side('z');
@@ -3362,32 +3463,46 @@ Scenes.obby = {
         p.y += p.vy * dt;
         p.on = null;
         for (const s of this.near) {
-            if (!this.over(s)) continue;
             if (p.vy <= 0 && oy >= s.y - 0.12 - Math.abs(s.dy) && p.y <= s.y) {
-                if (s.k === 'glass' && !s.good) { this.shatter(s); continue; }
+                if (!this.over(s, K.grip) || (s.k === 'glass' && (p.x < 0) !== (s.x < 0))) continue;
+                if (s.k === 'glass' && !s.good && !s.cr) this.crack(s);
                 if (!was && p.vy < -6) { Snd.play('land'); FX.burst(p.x, s.y + 0.05, p.z, 5, { c: '#ffffff', v: 1.6, s: 0.1, g: 4, life: 0.4 }); }
-                p.y = s.y; p.vy = 0; p.on = s; p.coy = K.coy;
+                p.y = s.y; p.vy = 0; p.on = s; p.coy = K.coy; p.air = 1;
                 this.touch(s);
-            } else if (p.vy > 0 && oy + K.h <= s.y - s.h + 0.05 && p.y + K.h > s.y - s.h) { p.y = s.y - s.h - K.h; p.vy = 0; }
+            } else if (p.vy > 0 && this.over(s) && oy + K.h <= s.y - s.h + 0.05 && p.y + K.h > s.y - s.h) { p.y = s.y - s.h - K.h; p.vy = 0; }
         }
+        if (p.on) this.hug(p.on, 2.4 * dt, ix, iz);
+    },
+    /* Стоит за самым краем и не идёт наружу — платформа подтягивает к себе */
+    hug(s, k, ix, iz) {
+        const p = this.p, dx = p.x - s.x, dz = p.z - s.z;
+        if (s.k === 'disc') { const l = hyp(dx, dz) || 1, o = l - s.r; if (o > 0 && ix * dx + iz * dz < 0.3 * l) { p.x -= (dx / l) * Math.min(o, k); p.z -= (dz / l) * Math.min(o, k); } return; }
+        const ox = Math.abs(dx) - s.w / 2, oz = Math.abs(dz) - s.d / 2;
+        if (ox > 0 && ix * Math.sign(dx) < 0.3) p.x -= Math.sign(dx) * Math.min(ox, k);
+        if (oz > 0 && iz * Math.sign(dz) < 0.3) p.z -= Math.sign(dz) * Math.min(oz, k);
     },
     touch(s) {
         const p = this.p;
         if (s.k === 'fade' && !s.t) { s.t = 0.001; Snd.play('tick'); }
-        if (s.k === 'glass') { const r = this.map.rows[s.row]; if (!r.done) { r.done = true; Snd.play('ok'); buzz(15); FX.burst(s.x, s.y + 0.2, s.z, 14, { c: ['#5fdc7a', '#ffffff'], v: 4 }); this.quiz(); } }
+        if (s.k === 'glass' && s.good) { const r = this.map.rows[s.row]; if (!r.done) { r.done = true; Snd.play('ok'); buzz(15); FX.burst(s.x, s.y + 0.2, s.z, 14, { c: ['#5fdc7a', '#ffffff'], v: 4 }); this.quiz(); } }
         if (s.cp !== undefined && s.cp > this.cp) this.reach(s.cp);
-        if (s.pad && hyp(p.x - s.pad.x, p.z - s.pad.z) < 0.95) {
+        if (s.pad) {
             p.vy = PHYS.pad; p.on = null; p.coy = 0; s.kick = 1;
             Snd.play('boing'); buzz(15);
-            FX.ring(s.pad.x, s.y + 0.1, s.pad.z, 1.6, '#ffcf1f');
+            FX.ring(s.x, s.y + 0.1, s.z, 2.2, '#ffcf1f');
         }
         if (s.fin && hyp(p.x - this.map.fin.x, p.z - this.map.fin.z) < 2.1) this.win();
+    },
+    /* Не та плитка: сначала трескается, секунда на то, чтобы перескочить на соседнюю */
+    crack(s) {
+        s.cr = 0.001;
+        Snd.play('no'); buzz([20, 20]);
+        UI.toast(this.map.rows[s.row].why, this.e && G.h > 560 && $('.q', this.e).getBoundingClientRect().bottom - $('#app').getBoundingClientRect().top + 12); // под карточкой с вопросом
     },
     shatter(s) {
         s.off = 1;
         Snd.play('glass'); buzz([20, 20, 40]);
         for (let i = 0; i < 26; i++) FX.add({ x: s.x + rnd(-1.2, 1.2), y: s.y, z: s.z + rnd(-1, 1), vx: rnd(-1.5, 1.5), vy: rnd(-2, 2), vz: rnd(-1.5, 1.5), g: 16, s: rnd(0.16, 0.42), c: pick(['#bff2ff', '#7fdcff', '#ffffff']), life: 1.3, k: 'flat' });
-        UI.toast(this.map.rows[s.row].why);
     },
 
     tick(dt) {
@@ -3402,16 +3517,18 @@ Scenes.obby = {
         if (p.dead) {
             p.dead += dt;
             for (const s of m.solids) if (s.k === 'move') { s.dx = s.dy = s.dz = 0; }
-            if (p.dead > 0.95) this.spawn();
+            if (p.dead > 0.75) this.spawn();
             return;
         }
         p.shield = Math.max(0, p.shield - dt);
         const [ix, iy] = moveVec(this.pad);
+        if (this.held && p.on) this.press(); // держит кнопку — прыгает снова и снова, как в Roblox
         const n = Math.ceil(dt / 0.0085);
         for (let i = 0; i < n && !p.dead && this.state === 'play'; i++) {
             this.phys(dt / n, ix, iy);
             this.danger();
         }
+        this.mark();
         const sp = hyp(p.vx, p.vz);
         p.run = damp(p.run, clamp(sp / PHYS.v, 0, 1), 14, dt);
         p.ph += sp * dt * 1.9;
@@ -3443,18 +3560,30 @@ Scenes.obby = {
 
     danger() {
         const p = this.p, m = this.map;
-        if (p.y < Math.min(m.cps[this.cp].y, m.cps[Math.min(this.cp + 1, m.cps.length - 1)].y) - 8) { this.die(); return; }
+        if (p.y < this.pit()) { if (this.net || cheat('god')) this.bounce(); else this.die(); return; }
+        if (p.shield > 0 || cheat('god')) return;
         for (const l of m.lava) {
-            if (Math.abs(p.z - l.z) < l.d / 2 + 0.2 && Math.abs(p.x - l.x) < l.w / 2 + 0.2 && p.y < l.y + l.h / 2 - 0.06 && p.y + 1.6 > l.y - l.h / 2) { FX.burst(p.x, p.y + 0.6, p.z, 12, { c: ['#ff3b2e', '#ffcf1f'], v: 4, k: 'hot' }); this.die(); return; }
+            if (Math.abs(p.z - l.z) < l.d / 2 + 0.06 && Math.abs(p.x - l.x) < l.w / 2 + 0.06 && p.y < l.y + l.h / 2 - 0.06 && p.y + 1.6 > l.y - l.h / 2) { FX.burst(p.x, p.y + 0.6, p.z, 12, { c: ['#ff3b2e', '#ffcf1f'], v: 4, k: 'hot' }); this.die(); return; }
         }
         for (const s of m.spins) {
             const dx = p.x - s.x, dz = p.z - s.z;
             if (hyp(dx, dz) > s.L + 0.3 || p.y > s.y + 0.62 || p.y < s.y - 0.5) continue;
             for (let k = 0; k < s.arms / 2; k++) {
                 const a = s.a + this.lt * s.sp + (k * Math.PI) / (s.arms / 2), c = Math.cos(a), q = Math.sin(a);
-                if (Math.abs(-dx * q + dz * c) < 0.36 && Math.abs(dx * c + dz * q) < s.L) { this.die(); return; }
+                if (Math.abs(-dx * q + dz * c) < 0.3 && Math.abs(dx * c + dz * q) < s.L) { this.die(); return; }
             }
         }
+    },
+
+    /* Уровень, ниже которого уже не выбраться */
+    pit() { const c = this.map.cps; return Math.min(c[this.cp].y, c[Math.min(this.cp + 1, c.length - 1)].y) - 5; },
+    /* Батут Кеши: подбрасывает выше ближайшей платформы */
+    bounce() {
+        const p = this.p, y = Math.max(this.home().y, this.pathY(p.z - 4)) + 2.4;
+        if (this.near.some((s) => !s.off && s.y > p.y && this.over(s, 0.2))) { this.spawn(); return; } // над головой платформа — подбрасывать некуда
+        p.vy = Math.sqrt(2 * PHYS.g * (y - p.y)); p.on = null; p.coy = 0; p.air = 1;
+        Snd.play('boing'); buzz(15);
+        FX.ring(p.x, p.y, p.z, 2.6, '#ffcf1f', 0.45);
     },
 
     /* Табличка с вопросом на мосту */
@@ -3470,7 +3599,7 @@ Scenes.obby = {
     async win() {
         if (this.state !== 'play') return;
         this.state = 'win';
-        const d = Store.d, first = !d.lv.obby, best = d.lv.obby ? Math.min(d.lv.obby.t, this.time) : this.time;
+        const d = Store.d, first = !d.lv.obby, best = d.lv.obby && !d.lv.obby.skip ? Math.min(d.lv.obby.t, this.time) : this.time;
         $('#pads').innerHTML = '';
         $('.q', this.e).hidden = true;
         Snd.music(''); Snd.play('win'); buzz([40, 40, 40, 40, 120]);
@@ -3499,8 +3628,8 @@ Scenes.obby = {
             return;
         }
         const floor = p.dead ? c.y - 5 : p.on ? p.y : Math.min(p.y, Math.max(p.y - 1.2, this.gy === undefined ? p.y : this.gy));
-        c.x = damp(c.x, p.x * 0.86, 9, dt); c.y = damp(c.y, floor + 5, p.dead ? 0.5 : p.vy < -14 ? 9 : 5, dt); c.z = damp(c.z, p.z + 8.3, 12, dt);
-        Object.assign(G.cam, { eye: [c.x, c.y, c.z], tgt: [c.x, c.y - 4.1, c.z - 11.5], fov: 50, hfov: 41 });
+        c.x = damp(c.x, p.x * 0.86, 9, dt); c.y = damp(c.y, floor + 6.7, p.dead ? 0.5 : p.vy < -14 ? 9 : 5, dt); c.z = damp(c.z, p.z + 8.2, 12, dt); // смотрим сверху: видно, сколько лететь до следующей платформы
+        Object.assign(G.cam, { eye: [c.x, c.y, c.z], tgt: [c.x, c.y - 6.1, c.z - 11.5], fov: 50, hfov: 41 });
     },
 
     slab(s, c, o = 1) {
@@ -3518,9 +3647,9 @@ Scenes.obby = {
                 if (s.pad) {
                     s.kick = Math.max(0, (s.kick || 0) - 0.05);
                     const y = s.y + 0.1 + s.kick * 0.5;
-                    G.cyl(s.pad.x, y, s.pad.z, 0.86, 0.2, '#ffcf1f', { o: 0.04, g: 0.5 });
-                    G.cyl(s.pad.x, y + 0.11, s.pad.z, 0.6, 0.06, '#ff3b4e', { e: 0.3 });
-                    for (let i = 0; i < 3; i++) G.push(), G.move(s.pad.x, y + 0.5 + ((t * 1.6 + i / 3) % 1) * 1.9, s.pad.z), G.pyr(0, 0, 0, 0.6, 0.26, 0.6, '#ffffff', { a: 0.6 - ((t * 1.6 + i / 3) % 1) * 0.58, e: 0.8 }), G.pop();
+                    G.cyl(s.x, y, s.z, 2.05, 0.2, '#ffcf1f', { o: 0.04, g: 0.5 });
+                    G.cyl(s.x, y + 0.11, s.z, 1.6, 0.06, '#ff3b4e', { e: 0.3 });
+                    for (let i = 0; i < 3; i++) G.push(), G.move(s.x, y + 0.5 + ((t * 1.6 + i / 3) % 1) * 1.9, s.z), G.pyr(0, 0, 0, 0.9, 0.34, 0.9, '#ffffff', { a: 0.6 - ((t * 1.6 + i / 3) % 1) * 0.58, e: 0.8 }), G.pop();
                 }
             } else if (s.k === 'move') {
                 G.box(s.x, s.y - 0.2, s.z, s.w, 0.4, s.d, s.c, { f: 1, r: 0.1, o: 0.05 });
@@ -3531,7 +3660,7 @@ Scenes.obby = {
                 G.cyl(s.x, s.y - 0.7, s.z, s.r - 0.35, 0.75, G.mix(s.c, INK, 0.4), { o: 0.04 });
             } else if (s.k === 'fade') {
                 if (s.off) continue;
-                const q = s.t ? s.t / 0.62 : 0, j = q ? Math.sin(t * 70) * 0.05 : 0;
+                const q = s.t ? s.t / PHYS.fade : 0, j = q ? Math.sin(t * 70) * 0.05 : 0;
                 G.box(s.x + j, s.y - 0.17 - q * q * 0.12, s.z, s.w, 0.34, s.d, q ? G.mix(s.c, '#ffffff', q * 0.7) : s.c, { f: 1, r: 0.08, o: 0.04, e: 0.15 + q * 0.4 });
             } else if (s.k === 'glass' && !s.off) this.glass(s, t);
         }
@@ -3556,17 +3685,19 @@ Scenes.obby = {
         m.cps.forEach((c, i) => { if (i && vis(c.z) && i < m.cps.length - 1) this.gate(c, i, t); });
         this.start(t); this.finish(t); this.scenery(t);
 
-        // тень-прицел под ногами: видно, куда приземлишься
+        // кольцо под ногами: пока оно видно, внизу платформа
         this.gy = undefined;
         for (const s of this.near || []) if (this.over(s) && s.y <= p.y + 0.2 && (this.gy === undefined || s.y > this.gy)) this.gy = s.y;
-        if (this.gy !== undefined && !p.dead && !p.on) { G.push(); G.move(p.x, this.gy + 0.03, p.z); G.rx(-Math.PI / 2); G.quad(G.sprite('ring'), 1, 1, '#10163a', 0.55); G.pop(); }
+        if (this.gy !== undefined && !p.dead && !p.on) { G.push(); G.move(p.x, this.gy + 0.03, p.z); G.rx(-Math.PI / 2); G.quad(G.sprite('ring'), 1.75, 1.75, '#10163a', 0.5); G.move(0, 0, 0.02); G.quad(G.sprite('ring'), 1.4, 1.4, '#ffe45c', 1); G.pop(); }
 
         const L = Store.d.look, win = this.state === 'win';
         if (!(p.dead > 0.9)) {
             G.push(); G.move(p.x, p.y, p.z);
-            hero(L, { t, yaw: win ? this.winT * 0.5 : p.yaw, run: p.on ? p.run : p.run * 0.3, ph: p.ph, air: !p.on && !p.dead && !win ? 1 : 0, sway: p.sway, boom: p.dead || 0, face: p.dead ? 'x' : win ? 'happy' : 'n', dance: win ? 1 + (Math.floor(this.winT / 2) % 3) : 0 });
+            hero(L, { t, yaw: win ? this.winT * 0.5 : p.yaw, run: p.on ? p.run : p.run * 0.3, ph: p.ph, air: !p.on && !p.dead && !win ? 1 : 0, sway: p.sway, boom: p.dead || 0, face: p.dead ? 'x' : win ? 'happy' : 'n', dance: win ? 1 + (Math.floor(this.winT / 2) % 3) : 0, big: win ? 0 : 1.3 });
             G.pop();
         }
+        const pit = this.pit();
+        if ((this.net || cheat('god')) && !p.on && p.y < pit + 7) { const q = clamp((p.y - pit) / 1.5, 0, 1) - 1; G.cyl(p.x, pit - 0.15 + q * 0.2, p.z, 1.9, 0.24, '#ffcf1f', { o: 0.05, g: 0.5 }); G.cyl(p.x, pit + q * 0.2, p.z, 1.5, 0.06, '#a3adb8', { e: 0.2 }); G.push(); G.move(p.x + 1.75, pit, p.z - 0.6); pet(0, { t, sit: 1, face: 'smug', yaw: -0.5 }); G.pop(); }
         if (p.shield > 0) G.ball(p.x, p.y + 1.1, p.z, 2.9, 2.9, 2.9, '#35a8ff', { a: 0.16 + 0.14 * Math.abs(Math.sin(t * 9)), e: 0.6 });
         const b = this.trail[Math.min(this.trail.length - 1, 17)];
         if (b && !p.dead) { G.push(); G.move(b[0] + Math.cos(b[3]) * 0.75, b[1], b[2] - Math.sin(b[3]) * 0.75); G.scale(0.92); pet(L.pet, { t, walk: win ? 0 : b[4], ph: b[5] * 1.4, yaw: win ? 0.4 : b[3], sit: win && L.pet < 2, face: win ? 'happy' : 'n' }); G.pop(); }
@@ -3574,8 +3705,9 @@ Scenes.obby = {
     },
 
     glass(s, t) {
-        const r = this.map.rows[s.row], ok = r.done && s.good, c = ok ? '#5fdc7a' : '#8fe3ff';
-        G.box(s.x, s.y - 0.09, s.z, s.w - 0.12, 0.16, s.d - 0.12, c, { a: ok ? 0.75 : 0.42, e: ok ? 0.35 : 0.1, g: 1 });
+        const r = this.map.rows[s.row], ok = s.good && (r.done || cheat('hint')), c = ok ? '#5fdc7a' : s.cr ? '#ff6b7a' : '#8fe3ff', j = s.cr ? Math.sin(t * 60) * 0.05 * s.cr : 0;
+        G.box(s.x + j, s.y - 0.09, s.z, s.w - 0.12, 0.16, s.d - 0.12, c, { a: ok || s.cr ? 0.75 : 0.42, e: ok || s.cr ? 0.35 : 0.1, g: 1 });
+        if (s.cr) for (let i = 0; i < 5; i++) { G.push(); G.move(s.x + j, s.y + 0.02, s.z); G.ry(i * 1.26 + 0.4); G.box(0, 0, -0.62, 0.05, 0.02, 0.4 + Math.min(1, s.cr) * 0.8, '#ffffff', NOSH); G.pop(); }
         for (const k of [-1, 1]) {
             G.box(s.x + (k * s.w) / 2 - k * 0.07, s.y - 0.1, s.z, 0.14, 0.22, s.d, '#ffffff', { o: 0.03, r: 0.04 });
             G.box(s.x, s.y - 0.1, s.z + (k * s.d) / 2 - k * 0.07, s.w, 0.22, 0.14, '#ffffff', { o: 0.03, r: 0.04 });
@@ -3669,10 +3801,8 @@ const QUIZ = {
     lily: [
         { c: 'Логика', q: 'Лилия на пруду каждый день становится вдвое больше. На 30-й день она закрыла весь пруд. А когда была закрыта половина?', a: ['На 29-й день', 'На 15-й день', 'На 27-й день', 'Лилия передумала'], x: 'За день площадь удваивается, значит, половина была накануне. Лилии вообще быстро растут.' },
     ],
-    luck: [
-        { c: 'Матика', q: 'Шанс легендарки — 1%. Ты открыла 100 боксов. Какова вероятность, что выпала хотя бы одна?', a: ['Около 63%', '100%', 'Ровно 1%', '50%: или выпадет, или нет'], x: '1 − 0,99^{100} ≈ 0,63. Больше трети игроков останутся ни с чем. Зато честно.' },
-    ],
     hard: [
+        { c: 'Матика', q: 'Шанс легендарки — 1%. Ты открыла 100 боксов. Какова вероятность, что выпала хотя бы одна?', a: ['Около 63%', '100%', 'Ровно 1%', '50%: или выпадет, или нет'], x: '1 − 0,99^{100} ≈ 0,63. Больше трети игроков останутся ни с чем. Зато честно.' },
         { c: 'Логика', q: 'Кирпич весит 1 кг и ещё полкирпича. Сколько весит кирпич?', a: ['2 кг', '1,5 кг', '1 кг', 'Спросить у кирпича'], x: 'Полкирпича и есть тот самый килограмм. Значит, целый — два.' },
         { c: 'Матика', q: '1 + 2 + 3 + … + 100 = ?', a: ['5050', '5000', '10 100', 'Лень считать'], x: '50 пар по 101. По легенде, Гаусс сообразил это ещё в школе.' },
         { c: 'Матика', q: '0,999… (девятки не кончаются) — это сколько?', a: ['Ровно 1', 'Чуть меньше 1', 'Почти 1, но не совсем', 'Опечатка'], x: '1/3 = 0,333… Умножь обе части на 3. Можно красиво поспорить на перемене.' },
@@ -3683,9 +3813,9 @@ const QUIZ = {
         { c: 'Главный вопрос', q: 'Последний вопрос. Зачем нужна математика?', any: true, a: ['Чтобы найти Икса', 'Чтобы честно делить пиццу', 'Чтобы считать шансы в боксах', 'Потому что могу'], x: 'Все ответы верные. Вопрос был с подвохом, но без подлости.' },
     ],
 };
-const QUIZ_PLAN = ['open', 'brawl', 'easy', 'roblox', 'lily', 'brawl', 'luck', 'roblox', 'hard', 'final'];
+const QUIZ_PLAN = ['open', 'brawl', 'easy', 'roblox', 'lily', 'brawl', 'easy', 'roblox', 'hard', 'final'];
 // Секунды на ответ: на задачи — больше, чтобы можно было спокойно посчитать
-const QUIZ_TIME = { open: 25, brawl: 25, roblox: 25, easy: 40, lily: 50, luck: 50, hard: 60, final: 40 };
+const QUIZ_TIME = { open: 40, brawl: 40, roblox: 40, easy: 60, lily: 75, hard: 90, final: 60 };
 
 /* Набор на игру: по плану, без повторов */
 function quizSet(rand = Math.random) {
@@ -3700,19 +3830,20 @@ function quizSet(rand = Math.random) {
 const X_SAD = ['Подсказали! Кто подсказал?!', 'Случайность. Это была случайность.', 'Калькулятор спрятала, да?', 'Ладно-ладно. Следующий будет злее.', 'Кто ей разрешил так хорошо учиться?', 'Я требую пересдачу. Свою.', 'Мне за это даже не платят.', 'Повезло. Как и в прошлый раз.', 'Я начинаю переживать.'];
 const X_GLAD = ['Ага! Минус сердечко!', 'Красиво. Неправильно, но красиво.', 'Вот за это меня и не любят на алгебре.', 'Запишем в дневник.', 'Наконец-то мой праздник!'];
 
-/* Уровень 2. Шоу Икса: 10 вопросов, 3 сердца, подсказки и ведущий, которому за верные ответы достаётся. */
+/* Уровень 2. Шоу Икса: 10 вопросов, на каждый две попытки, 3 сердца, подсказки и ведущий, которому за верные ответы достаётся. */
 Scenes.quiz = {
+    pausable: true,
     env: G.makeEnv({ sun: [0.25, 0.9, 0.6], sunC: [1.45, 1.35, 1.35], up: [0.6, 0.56, 0.95], down: [0.4, 0.28, 0.5], top: '#1a1050', hor: '#6a2fb0', bot: '#2a1668', fog: '#3a1f86', fog0: 24, fog1: 60, shR: 8, focus: [0, 1, 0] }),
     enter() {
-        Object.assign(this, { t: 0, low: 0, i: -1, hp: 3, right: 0, takes: 0, streak: 0, gag: null, mood: '', moodT: 0, time: 0, left: 0, run: false, frozen: 0, crowd: 0, cat: 0, help: { half: 1, cat: 1, ice: 1 }, over: false, cr: 'ШОУ ИКСА' });
+        Object.assign(this, { t: 0, low: 0, i: -1, hp: 3, right: 0, takes: 0, streak: 0, gag: null, mood: '', moodT: 0, time: 0, left: 0, run: false, frozen: 0, crowd: 0, cat: 0, help: { half: 2, cat: 2, ice: 2 }, over: false, cr: 'ШОУ ИКСА' });
         this.set = quizSet();
         Snd.music('quiz');
         const e = this.e = UI.show(`
-            <div class="top"><button class="btn n ico" id="home" aria-label="В лобби">${I.back}</button><div class="pill" id="num">1/10</div><div class="grow"></div><div class="pill hearts" id="hp"></div></div>
+            <div class="top"><button class="btn n ico" id="pause" aria-label="Пауза">${I.pause}</button><div class="pill" id="num">1/10</div><div class="grow"></div><div class="pill hearts" id="hp"></div></div>
             <div class="grow"></div>
             <div class="qz" hidden></div>`);
         $('.top', e).append(UI.soundBtn());
-        UI.tap($('#home', e), () => Game.go('lobby'));
+        UI.tap($('#pause', e), () => Game.pause());
         this.hearts();
         this.play();
     },
@@ -3754,7 +3885,7 @@ Scenes.quiz = {
             z.innerHTML = `
                 <div class="card qcard in"><div class="bar tm"><b></b></div><p>${rich(q.q)}</p></div>
                 <div class="ans">${order.map((k, j) => `<button class="btn w in" data-k="${k}" style="animation-delay:${0.12 + j * 0.07}s"><span>${rich(q.a[k])}</span></button>`).join('')}</div>
-                <div class="help">${[['half', I.half, '50 на 50'], ['cat', I.cat, 'Кеша'], ['ice', I.snow, 'Заморозка']].map(([k, ic, nm]) => `<button data-h="${k}" ${this.help[k] ? '' : 'disabled'}>${ic}${nm}</button>`).join('')}</div>`;
+                <div class="help">${[['half', I.half, '50 на 50'], ['cat', I.cat, 'Кеша'], ['ice', I.snow, 'Заморозка']].map(([k, ic, nm]) => `<button data-h="${k}" ${this.help[k] ? '' : 'disabled'}>${ic}${nm}<b>${this.help[k]}</b></button>`).join('')}</div>`;
             const p = $('.qcard p', z);
             if (q.q.length > 78) p.classList.add('sm');
             const bs = [...z.querySelectorAll('.ans button')];
@@ -3763,15 +3894,24 @@ Scenes.quiz = {
             this.read = Voice.say(q.q) > 0;
             Voice.done().then(() => { if (!shut) this.read = false; });
             this.tm = $('.tm b', z);
-            let shut = false;
+            let shut = false, missed = false;
             const answer = (k) => {
                 if (shut || !this.alive()) return;
+                const ok = q.any || k === 0;
+                if (!ok && !missed) { // первый промах в вопросе ничего не стоит
+                    missed = true;
+                    const b = bs.find((x) => +x.dataset.k === k);
+                    b.disabled = true; b.classList.add('bad', 'lockd');
+                    Snd.play('no'); buzz(30);
+                    this.mood = 'lose'; this.moodT = 1.4;
+                    this.note('Мимо. Но есть вторая попытка.');
+                    return;
+                }
                 shut = true; this.run = this.read = false;
                 Voice.stop();
-                const ok = q.any || k === 0;
                 bs.forEach((b) => { const v = +b.dataset.k; b.disabled = true; b.classList.add('lockd'); if (q.any ? v === k : v === 0) b.classList.add('good'); else if (v === k) b.classList.add('bad'); else b.classList.add('dim'); });
                 this.react(ok);
-                const verdict = ok ? pick(['Верно!', 'Точно!', 'Есть!', 'Да!']) : k === -1 ? 'Время!' : 'Мимо';
+                const verdict = ok ? pick(['Верно!', 'Точно!', 'Есть!', 'Да!']) : 'Мимо';
                 setTimeout(() => {
                     if (!this.alive()) return;
                     $('.help', z).remove();
@@ -3783,19 +3923,18 @@ Scenes.quiz = {
                     Voice.add(verdict, q.x, this.quip);
                 }, ok ? 950 : 800);
             };
-            this.timeout = () => answer(-1);
+            const paw = () => { this.cat = 4; Snd.play('meow', 0); (bs.find((x) => x.dataset.k === '0') || bs[0]).classList.add('paw'); };
+            this.timeout = () => { paw(); this.note('Время вышло. Кеша не выдержал и подсказал.'); }; // дальше можно думать сколько угодно
             bs.forEach((b) => UI.tap(b, () => answer(+b.dataset.k), ''));
             z.querySelectorAll('.help button').forEach((b) => UI.tap(b, () => {
                 const h = b.dataset.h;
                 if (shut || !this.help[h]) return;
-                this.help[h] = 0; b.disabled = true;
+                b.disabled = true; $('b', b).textContent = --this.help[h];
                 if (h === 'half') {
                     if (q.any) this.note('Убирать нечего: тут все варианты честные.');
-                    else shuffle(bs.filter((x) => x.dataset.k !== '0')).slice(0, 2).forEach((x) => { x.disabled = true; x.classList.add('gone'); });
+                    else { const w = shuffle(bs.filter((x) => x.dataset.k !== '0' && !x.disabled)); w.slice(0, Math.max(1, w.length - 1)).forEach((x) => { x.disabled = true; x.classList.add('gone'); }); }
                 } else if (h === 'cat') {
-                    this.cat = 4; Snd.play('meow', 0);
-                    const c = bs.find((x) => x.dataset.k === '0') || bs[0];
-                    c.classList.add('paw');
+                    paw();
                     this.note('Кеша лёг на этот вариант. Говорит, тёплый.');
                 } else { this.frozen = 1; this.note('Время замёрзло. Думай спокойно.'); this.tm.parentNode.classList.add('ice'); }
             }, 'pick'));
@@ -3813,13 +3952,14 @@ Scenes.quiz = {
             this.quip = pick(X_SAD);
             FX.confetti(1.5, 1.4, 0.6, 26, 5);
         } else {
-            this.hp--; this.streak = 0;
+            if (!cheat('god')) this.hp--;
+            this.streak = 0;
             Snd.play('no'); setTimeout(() => { if (this.alive()) Voice.laugh(); }, 380); buzz([40, 40, 80]);
             this.hearts();
             $('#hp', this.e).classList.add('shake');
             setTimeout(() => { const h = $('#hp', this.e); if (h) h.classList.remove('shake'); }, 400);
             this.mood = 'lose'; this.moodT = 2;
-            this.quip = pick(X_GLAD);
+            this.quip = pick(cheat('god') ? X_GLAD.slice(1) : X_GLAD); // с бессмертием сердечки на месте
         }
     },
 
@@ -3834,7 +3974,7 @@ Scenes.quiz = {
         if (!this.alive()) return;
         await UI.say([{ t: r === 10 ? 'Десять из десяти. Мне нужно прилечь.' : r > 6 ? 'Ты в порядке? Потому что я — не очень.' : 'Шоу окончено. Рейтинги отличные, нервы — нет.', f: 'dizzy' }, { t: 'Ладно, забирай кусок кода. Дальше — сейф, а он без чувства юмора.', f: 'sad' }]);
         if (!this.alive()) return;
-        d.lv.quiz = { right: Math.max(r, d.lv.quiz ? d.lv.quiz.right : 0), takes: this.takes };
+        d.lv.quiz = { right: Math.max(r, (d.lv.quiz && d.lv.quiz.right) || 0), takes: this.takes };
         d.time += this.time;
         if (r === 10) d.badges.quiz = 1;
         Store.save();
@@ -3967,7 +4107,7 @@ function joinExpr(o, a, b) {
 const OPS = ['+', '−', '×', '÷'];
 const SETS = {
     warm: { nums: [3, 3, 3], ops: OPS },
-    main: { nums: [6, 6, 3, 3], ops: OPS },
+    main: { nums: [6, 6, 9], ops: OPS },
     year: { nums: [2, 0, 1, 3], ops: [...OPS, '^'] },
 };
 
@@ -4027,15 +4167,16 @@ function vault(p) {
 const X_TAUNT = ['Мимо.', 'Почти!', 'Роботы обычно быстрее.', 'Тепло. Уже нет.'];
 
 Scenes.safe = {
+    pausable: true,
     env: G.makeEnv({ sun: [0.35, 0.85, 0.7], sunC: [1.4, 1.35, 1.3], up: [0.62, 0.64, 0.98], down: [0.36, 0.3, 0.52], top: '#141c5a', hor: '#2b3aa0', bot: '#141c5a', fog: '#222f86', fog0: 30, fog1: 70, shR: 7, focus: [0, 1.5, 0] }),
 
     enter() {
         const d = Store.d;
         Object.assign(this, { t: 0, low: 0, n: clamp(d.cp.safe || 0, 0, 4), time: d.cp.safeT || 0, bad: d.cp.safeB || 0, hints: 0, spin: 0, spinV: 0, open: 0, opening: false, joy: 0, sad: 0, line: 0, gone: 0, over: false, solving: false });
         Snd.music('safe');
-        const e = this.e = UI.show(`<div class="top"><button class="btn n ico" id="home" aria-label="В лобби">${I.back}</button><div class="pill" id="num"></div><div class="grow"></div></div><div class="grow"></div><div class="pz" hidden></div>`);
+        const e = this.e = UI.show(`<div class="top"><button class="btn n ico" id="pause" aria-label="Пауза">${I.pause}</button><div class="pill" id="num"></div><div class="grow"></div></div><div class="grow"></div><div class="pz" hidden></div>`);
         $('.top', e).append(UI.soundBtn());
-        UI.tap($('#home', e), () => Game.go('lobby'));
+        UI.tap($('#pause', e), () => Game.pause());
         this.pz = $('.pz', e);
         this.head();
         this.play();
@@ -4091,7 +4232,7 @@ Scenes.safe = {
         if (!this.alive()) return;
         await UI.say([{ w: 'cat', t: 'Мяу.', s: 'meow', auto: 750 }, { w: 'cat', t: 'Перевод: я проверял, крепкий ли сейф. Изнутри. Крепкий.' }]);
         if (!this.alive()) return;
-        d.lv.safe = { bad: d.lv.safe ? Math.min(d.lv.safe.bad, this.bad) : this.bad };
+        d.lv.safe = { bad: d.lv.safe && !d.lv.safe.skip ? Math.min(d.lv.safe.bad, this.bad) : this.bad };
         d.time += this.time; d.tries += this.bad;
         delete d.cp.safe; delete d.cp.safeT; delete d.cp.safeB;
         Store.save();
@@ -4180,7 +4321,7 @@ Scenes.safe = {
                 miss++;
                 this.miss(g);
                 if (wrong) { wrong.e.classList.remove('on'); this.note(wrong.w); } else this.note(left.length === 4 ? 'Ну хотя бы одного отметь.' : left.length === 1 && left[0].box ? 'Почти. Кто-то спрятался. Уши торчат.' : `Кеша есть ещё ${left.length === 1 ? 'на одном фото' : `на ${left.length} фото`}. Он серый.`);
-                if (miss >= 3 && left.length) { const h = left[0].e; h.classList.add('hintd'); }
+                if (miss >= 2 && left.length) { const h = left[0].e; h.classList.add('hintd'); }
             }, '');
         });
     },
@@ -4206,7 +4347,7 @@ Scenes.safe = {
         return new Promise((done) => {
             const b = this.panel('Простые числа', 'Нажми четыре простых. Остальные только притворяются.');
             const g = el('div', 'grid9');
-            let left = PRIMES.filter((p) => p.ok).length;
+            let left = PRIMES.filter((p) => p.ok).length, miss = 0;
             shuffle(PRIMES).forEach((p, i) => {
                 const x = el('button', 'btn w in', String(p.n));
                 x.style.animationDelay = `${i * 0.04}s`;
@@ -4215,7 +4356,8 @@ Scenes.safe = {
                     if (x.classList.contains('used')) return;
                     x.classList.add('used');
                     this.note(p.w, p.ok ? 'ok' : '');
-                    if (!p.ok) { x.classList.add('bad'); this.miss(x); return; }
+                    if (!p.ok) { x.classList.add('bad'); this.miss(x); if (++miss === 2) g.querySelectorAll('[data-ok="1"]:not(.used)').forEach((b) => b.classList.add('hintd')); return; }
+                    x.classList.remove('hintd');
                     x.classList.add('good');
                     Snd.play('gem', 4 - left);
                     if (--left === 0) Voice.after(1500).then(done);
@@ -4230,19 +4372,19 @@ Scenes.safe = {
     async make() {
         await this.forge('Собери 27', 'Число → знак → число. Использовать надо все.', SETS.warm, 'Разминка окончена.');
         if (!this.alive()) return;
-        await this.forge('Собери 27', 'А теперь по-настоящему. Тоже все четыре.', SETS.main, '6^{2} − 3^{2} = (6 − 3)(6 + 3). Разность квадратов передаёт привет!');
+        await this.forge('Собери 27', 'А теперь по-настоящему. Тоже все три.', SETS.main, '6^{2} − 3^{2} = (6 − 3)(6 + 3). Разность квадратов передаёт привет!');
     },
     async year() {
         this.gone = 1;
         setTimeout(() => { if (this.alive()) UI.toast('Кеша куда-то отошёл. Подозрительно.', UI.band(this.pz)[0] + 8); }, 900);
-        await this.forge('Последний замок', 'Снова 27. Появилась степень: сначала основание, потом показатель.', SETS.year, 'Цифры 2, 0, 1, 3 и число 27. Совпадение? Не думаю.');
+        await this.forge('Последний замок', 'Снова 27, но появилась степень. Подсказка: 27 — это 3^{3}.', SETS.year, 'Цифры 2, 0, 1, 3 и число 27. Совпадение? Не думаю.');
     },
     forge(title, text, set, win) {
         return new Promise((done) => {
             const b = this.panel(title, text);
             b.innerHTML = `<div class="nums"></div><div class="ops">${set.ops.map((o) => `<button class="btn n" data-o="${o}">${o === '^' ? '<span>a<sup>n</sup></span>' : o}</button>`).join('')}</div><div class="two"><button class="btn n" data-a="undo">${I.undo}Назад</button><button class="btn n" data-a="hint">${I.bulb}Подсказка</button></div>`;
             const box = $('.nums', b), ob = [...b.querySelectorAll('[data-o]')];
-            let cards = set.nums.map((v) => ({ v: Frac.of(v), e: String(v), p: 4 })), hist = [], a = -1, op = '', stop = false;
+            let cards = set.nums.map((v) => ({ v: Frac.of(v), e: String(v), p: 4 })), hist = [], a = -1, op = '', stop = false, fails = 0;
             const paint = (fresh = -1) => {
                 box.innerHTML = '';
                 cards.forEach((c, i) => {
@@ -4250,8 +4392,11 @@ Scenes.safe = {
                     UI.tap(x, () => press(i), 'pick');
                     box.append(x);
                 });
-                ob.forEach((x) => x.classList.toggle('sel', x.dataset.o === op));
+                ob.forEach((x) => { x.classList.toggle('sel', x.dataset.o === op); x.classList.remove('hintd'); });
+                const s = cheat('hint') && !stop && cards.length > 1 && solve27(cards.map((c) => c.v), set.ops);
+                if (s) for (const x of [box.children[s[0][0]], box.children[s[0][1]], ob.find((q) => q.dataset.o === s[0][2])]) x.classList.add('hintd');
             };
+            this.repaint = () => paint(); // чит включили на паузе — сразу показываем
             const press = (i) => {
                 if (stop) return;
                 if (a < 0 || !op || a === i) { a = a === i && !op ? -1 : i; paint(); return; }
@@ -4274,7 +4419,11 @@ Scenes.safe = {
                 } else {
                     this.miss(box.firstChild);
                     this.note(`Вышло ${Frac.str(r)}, а нужно 27. Возвращаю числа.`, '', '@not27');
-                    setTimeout(() => { cards = hist[0]; hist = []; stop = false; a = -1; paint(); }, 1500);
+                    setTimeout(() => {
+                        cards = hist[0]; hist = []; stop = false; a = -1; paint();
+                        // дважды мимо — дальше подсказываем сами
+                        if (++fails > 1) Voice.done().then(() => { if (this.alive() && !stop && !hist.length && a < 0) hint(); });
+                    }, 1500);
                 }
             };
             ob.forEach((x) => UI.tap(x, () => {
@@ -4284,7 +4433,7 @@ Scenes.safe = {
                 paint();
             }, 'pick'));
             UI.tap($('[data-a=undo]', b), () => { if (stop || !hist.length) return; cards = hist.pop(); a = -1; op = ''; paint(); });
-            UI.tap($('[data-a=hint]', b), () => {
+            const hint = () => {
                 if (stop) return;
                 const s = solve27(cards.map((c) => c.v), set.ops);
                 this.hints++;
@@ -4293,7 +4442,8 @@ Scenes.safe = {
                 this.note(`Попробуй так: ${joinExpr(o, A, B).e}`, '', '@try');
                 a = i; op = o; paint();
                 box.children[j].classList.add('hintd');
-            });
+            };
+            UI.tap($('[data-a=hint]', b), hint);
             paint();
         });
     },
@@ -4427,7 +4577,7 @@ const GUNS = [
 
 const PERKS = [
     { k: 'mul', s: '× 1,3', n: 'Умножение', d: 'Урон больше на 30%' },
-    { k: 'add', s: '+ 1200', n: 'Сложение', d: 'Запас здоровья вырастет' },
+    { k: 'add', s: '+ 1800', n: 'Сложение', d: 'Запас здоровья вырастет' },
     { k: 'div', s: '÷ 2', n: 'Деление', d: 'Перезарядка вдвое быстрее' },
     { k: 'mod', s: '|v|', n: 'Модуль скорости', d: 'Бегаешь быстрее на 20%' },
     { k: 'pct', s: '10%', n: 'Проценты', d: 'Десятая часть урона лечит тебя' },
@@ -4435,17 +4585,18 @@ const PERKS = [
     { k: 'root', s: '√', n: 'Корень из боли', d: 'Получаешь на 30% меньше урона' },
 ];
 
+const HERO = { hp: 6400, add: 1800, heal: 1500, boost: 0.4 }; // здоровье, прибавка «Сложения», аптечка, поправка к урону за нокаут
 const FOES = {
-    minus: { hp: 1100, r: 0.48, v: 3.0, d: 480 },
-    frac: { hp: 1700, r: 0.46, v: 2.3, d: 620 },
-    half: { hp: 600, r: 0.34, v: 3.1, d: 300 },
-    root: { hp: 1500, r: 0.44, v: 1.9, d: 520 },
+    minus: { hp: 1000, r: 0.48, v: 2.6, d: 340 },
+    frac: { hp: 1500, r: 0.46, v: 2.0, d: 420 },
+    half: { hp: 540, r: 0.34, v: 2.7, d: 220 },
+    root: { hp: 1300, r: 0.44, v: 1.7, d: 360 },
 };
 // Волна = несколько пачек, следующая выходит после предыдущей
 const WAVES = [
-    { n: 'Минусы на минусы', p: [['minus', 'minus', 'minus'], ['minus', 'minus', 'minus', 'minus']] },
-    { n: 'Дроби. Бьёшь — сокращаются', p: [['frac', 'frac'], ['frac', 'minus', 'minus', 'minus']] },
-    { n: 'Корни умеют стрелять', p: [['root', 'root', 'minus'], ['frac', 'root', 'minus', 'frac']] },
+    { n: 'Минусы на минусы', p: [['minus', 'minus'], ['minus', 'minus', 'minus']] },
+    { n: 'Дроби. Бьёшь — сокращаются', p: [['frac', 'minus'], ['frac', 'minus', 'minus']] },
+    { n: 'Корни умеют стрелять', p: [['root', 'minus', 'minus'], ['root', 'frac', 'minus']] },
 ];
 
 // Щит босса. Первый ответ верный, ok(x) проверяет его в тестах.
@@ -4465,9 +4616,11 @@ const EQUATIONS = [
     ],
     [{ q: 'x = 3^{3}', a: [27, 9, 33], ok: (x) => x === 3 ** 3 }],
 ];
-const BOSS_HP = 27000;
+const BOSS_HP = 15000;
 
 /* Уровень 4. Арена: вид сверху, два джойстика, три волны и босс. Здесь — вся логика, рисование в 52. */
+const HOLD = 260; // мс: дольше — это уже не тап, а «стреляй сама»
+
 Scenes.arena = {
     pausable: true,
     env: G.makeEnv({ sun: [-0.42, 0.85, 0.4], sunC: [1.5, 1.42, 1.32], up: [0.64, 0.68, 0.98], down: [0.36, 0.32, 0.55], top: '#1a2478', hor: '#5472ee', bot: '#1f2c8c', fog: '#3a50c4', fog0: 44, fog1: 80, shR: 13.5, focus: [0, 0, 0] }),
@@ -4508,8 +4661,9 @@ Scenes.arena = {
         M.forEach((row, r) => [...row].forEach((ch, c) => { const i = r * AW + c; this.cell[i] = ch === '#' ? 1 : ch === 'o' ? 2 : 0; this.crate[i] = ch === 'o' ? 3 : 0; this.bush[i] = ch === 'b' ? 1 : 0; }));
         this.dist = new Int16Array(AW * AH);
     },
+    full() { return HERO.hp + (this.has('add') ? HERO.add : 0); },
     spawnHero() {
-        const max = 4200 + (this.has('add') ? 1200 : 0);
+        const max = this.full();
         this.h = { x: 0, z: 7.6, hp: max, max, ammo: 3, rel: 0, cd: 0, sup: this.h ? this.h.sup : 0, yaw: Math.PI, ph: 0, run: 0, dead: 0, inv: 1.2, hitT: 9, shotT: 9, aimT: 0, flash: 0, step: 0 };
     },
 
@@ -4520,7 +4674,7 @@ Scenes.arena = {
         this.rs = makeStick('r', {
             red: true,
             mouse: (e) => this.click(e),
-            end: (s, cancel) => { if (cancel || this.hold) return; if (s.moved && s.mag > 0.3) this.fire(s.x / s.mag, s.y / s.mag, s.mag); else if (!s.moved) this.auto(false); },
+            end: (s, cancel) => { if (cancel || this.hold) return; if (s.moved && s.mag > 0.3) this.fire(s.x / s.mag, s.y / s.mag, s.mag); else if (!s.moved && performance.now() - s.t < HOLD) this.auto(false); },
         });
         // кнопка супера: тап — автоприцел, потянуть — направить
         const b = this.sb = el('div', 'sup', `<i>${I.skull}</i>`);
@@ -4558,7 +4712,7 @@ Scenes.arena = {
         }
         if (sup) this.ult(dx, dz, far); else this.fire(dx, dz, far);
     },
-    power() { return (this.has('mul') ? 1.3 : 1) * (1 + 0.2 * this.s.boost); },
+    power() { return (this.has('mul') ? 1.3 : 1) * (1 + HERO.boost * this.s.boost) * (cheat('pow') ? 3 : 1); },
     fire(dx, dz, far) {
         const h = this.h, g = this.s.gun, yaw = Math.atan2(dx, dz);
         if (h.dead || this.hold || h.cd > 0) return;
@@ -4632,7 +4786,7 @@ Scenes.arena = {
     /* ---------- урон ---------- */
     hurt(d) {
         const h = this.h;
-        if (h.dead || h.inv > 0 || this.won || this.hold) return;
+        if (h.dead || h.inv > 0 || this.won || this.hold || cheat('god')) return;
         d = Math.round((d * (this.has('root') ? 0.7 : 1)) / 10) * 10;
         h.hp -= d; h.hitT = 0; h.flash = 0.16;
         FX.num(h.x, 1.9, h.z, `−${d}`, '#ff5566', 0.5);
@@ -4666,7 +4820,7 @@ Scenes.arena = {
         Snd.play('ko');
         FX.burst(f.x, 0.6, f.z, 14, { c: [FOE_C[f.k], '#ffffff'], v: 5, s: 0.2, floor: 0 });
         if (f.k === 'frac') for (const s of [-1, 1]) this.add('half', f.x + s * 0.45, f.z, 0.01, s * 5);
-        else if (Math.random() < 0.24) this.items.push({ x: f.x, z: f.z, t: 0 });
+        else if (Math.random() < 0.35) this.items.push({ x: f.x, z: f.z, t: 0 });
     },
     harmBoss(d) {
         const b = this.boss;
@@ -4720,7 +4874,7 @@ Scenes.arena = {
         if (s.w > 2) { this.bossIn(); return; }
         UI.banner(`Волна ${s.w + 1}`, WAVES[s.w].n);
         this.later(1.1, () => { this.packs = WAVES[s.w].p.map((p) => p.slice()); this.pack(); });
-        if (!s.w && !s.ko) { this.tip = el('div', 'tips', '<div><i class="h1"></i>Левый палец<br><b>бежит</b></div><div><i class="h2"></i>Тап — автоприцел<br><b>потяни — прицел</b></div>'); $('#top').append(this.tip); }
+        if (!s.w && !s.ko) { this.tip = el('div', 'tips', '<div><i class="h1"></i>Левый палец<br><b>бежит</b></div><div><i class="h2"></i>Правый палец<br><b>стреляет</b><br>Можно не отпускать</div>'); $('#top').append(this.tip); }
     },
     async cleared() {
         this.packs = null;
@@ -4737,7 +4891,7 @@ Scenes.arena = {
         if (!this.alive()) return;
         s.pk.push(k); s.w++; s.boost = 0;
         const h = this.h;
-        h.max = 4200 + (this.has('add') ? 1200 : 0); h.hp = h.max; h.ammo = 3;
+        h.max = this.full(); h.hp = h.max; h.ammo = 3;
         if (s.w > 2) this.spawnHero();
         this.stage();
     },
@@ -4781,7 +4935,7 @@ Scenes.arena = {
         this.hold = true;
         const why = pick(['Икс делает вид, что так и планировал.', 'Подорожник приложен. Подорожник не помог.', 'Бывает. Даже ноль иногда делят на ноль.']);
         Voice.soon(why);
-        const i = await UI.ask('Нокаут', `${why}<br>Держи поправку: урон +${s.boost * 20}%.`, [['Ещё раз', 'y'], ['Другое оружие', 'n']], 'r');
+        const i = await UI.ask('Нокаут', `${why}<br>Держи поправку: урон +${Math.round(s.boost * HERO.boost * 100)}%.`, [['Ещё раз', 'y'], ['Другое оружие', 'n']], 'r');
         if (!this.alive()) return;
         this.spawnHero();
         if (i === 1) { this.wipe(); this.boss = null; this.choose(); } else this.stage();
@@ -4810,15 +4964,15 @@ Scenes.arena = {
         const b = this.boss, P = this.PLAN[b.ph];
         let a = P[b.step++ % P.length];
         if (a === 'call' && this.foes.length > 2) a = 'fan';
-        if (a === 'hop') this.next('hop', 0.95, this.spot(this.h.x, this.h.z));
+        if (a === 'hop') this.next('hop', 1.1, this.spot(this.h.x, this.h.z));
         else if (a === 'laser') this.next('hop', 0.9, { tx: 0, tz: 0, then: 'laser' });
-        else if (a === 'dash') { const dx = this.h.x - b.x, dz = this.h.z - b.z, d = hyp(dx, dz) || 1; this.next('dash', 0.7, { dx: dx / d, dz: dz / d, hit: 0 }); Snd.play('alarm'); } else this.next(a, { fan: 1.0, cross: 1.5, star: 1.7, call: 1.0 }[a]);
+        else if (a === 'dash') { const dx = this.h.x - b.x, dz = this.h.z - b.z, d = hyp(dx, dz) || 1; this.next('dash', 0.9, { dx: dx / d, dz: dz / d, hit: 0 }); Snd.play('alarm'); } else this.next(a, { fan: 1.0, cross: 1.5, star: 1.7, call: 1.0 }[a]);
     },
     /* Приземляемся рядом с целью, но не в стену */
     spot(x, z) { const p = { x: clamp(x, -5.4, 5.4), z: clamp(z, -8.4, 8.4) }; this.unwall(p, 0.9); return { tx: p.x, tz: p.z, then: '' }; },
 
     bossTick(dt) {
-        const b = this.boss, h = this.h, S = 1 + b.ph * 0.17;
+        const b = this.boss, h = this.h, S = 1 + b.ph * 0.1;
         b.flash = Math.max(0, b.flash - dt); b.t += dt;
         const u = b.T ? clamp(b.t / b.T, 0, 1) : 1, face = Math.atan2(h.x - b.x, h.z - b.z);
         const every = (t0, gap, n, fn) => { if (b.k < n && b.t >= t0 + b.k * gap) { fn(b.k); b.k++; } };
@@ -4833,18 +4987,18 @@ Scenes.arena = {
             if (u >= 1) {
                 b.y = 0; Snd.play('slam'); G.cam.shake = 0.26; buzz(25);
                 FX.ring(b.x, 0.08, b.z, 2.2, '#ff5566', 0.4); FX.burst(b.x, 0.2, b.z, 16, { c: '#ffffff', v: 5, floor: 0 });
-                if (hyp(h.x - b.x, h.z - b.z) < 1.9) this.hurt(1100);
-                if (b.then === 'laser') this.next('laser', 6.2, { a: 0.3 + Math.random(), dir: pick([-1, 1]), ltick: 0 });
-                else { for (let i = 0; i < 8; i++) this.bolt(b.x, b.z, (i * Math.PI) / 4 + 0.2, 4.8 * S, 520, 'x'); this.next('rest', 0.75 / S); }
+                if (hyp(h.x - b.x, h.z - b.z) < 1.7) this.hurt(650);
+                if (b.then === 'laser') this.next('laser', 5.4, { a: 0.3 + Math.random(), dir: pick([-1, 1]), ltick: 0 });
+                else { for (let i = 0; i < 8; i++) this.bolt(b.x, b.z, (i * Math.PI) / 4 + 0.2, 4.2 * S, 320, 'x'); this.next('rest', 1.2 / S); }
             }
         } else if (b.act === 'fan') {
-            if (b.t < 0.4) b.face = 'talk'; every(0.4, 0.28, 2 + b.ph, () => { for (let i = -2; i <= 2; i++) this.bolt(b.x, b.z, face + i * 0.2, 6.6 * S, 560, 'x'); Snd.play('foe'); });
-            if (b.k >= 2 + b.ph && b.t > b.T) this.next('rest', 0.6 / S);
+            if (b.t < 0.4) b.face = 'talk'; every(0.4, 0.28, 2 + b.ph, () => { for (let i = -2; i <= 2; i++) this.bolt(b.x, b.z, face + i * 0.22, 5.5 * S, 340, 'x'); Snd.play('foe'); });
+            if (b.k >= 2 + b.ph && b.t > b.T) this.next('rest', 1 / S);
         } else if (b.act === 'cross' || b.act === 'star') {
             b.face = 'laugh';
             const star = b.act === 'star', n = star ? 8 : 4;
-            every(0.45, 0.19, 6, (i) => { for (let j = 0; j < n; j++) this.bolt(b.x, b.z, (j * TAU) / n + (star ? i * 0.13 : i < 3 ? Math.PI / 4 : 0), 5.4 * S, 540, 'x'); Snd.play('foe'); });
-            if (b.t > b.T) this.next('rest', 0.7 / S);
+            every(0.45, 0.19, 6, (i) => { for (let j = 0; j < n; j++) this.bolt(b.x, b.z, (j * TAU) / n + (star ? i * 0.13 : i < 3 ? Math.PI / 4 : 0), 4.6 * S, 320, 'x'); Snd.play('foe'); });
+            if (b.t > b.T) this.next('rest', 1.1 / S);
         } else if (b.act === 'call') {
             b.face = 'talk';
             if (!b.k && b.t > 0.4) { b.k = 1; Snd.play('alarm'); for (const s of [-1, 1]) this.add('minus', clamp(b.x + s * 1.8, -6, 6), clamp(b.z, -9, 9), 0.7); }
@@ -4853,22 +5007,22 @@ Scenes.arena = {
             b.yaw = Math.atan2(b.dx, b.dz);
             if (b.t < b.T) { b.face = 'angry'; return; }
             b.face = 'laugh';
-            const v = 15 * dt;
+            const v = 13 * dt;
             b.x += b.dx * v; b.z += b.dz * v;
             if (Math.random() < 0.6) FX.burst(b.x, 0.3, b.z, 2, { c: '#ffb0b8', v: 2 });
-            if (!b.hit && hyp(h.x - b.x, h.z - b.z) < 1.25) { b.hit = 1; this.hurt(1050); }
-            if (b.t > b.T + 0.55 || Math.abs(b.x) > 5.5 || Math.abs(b.z) > 8.5) { b.x = clamp(b.x, -5.5, 5.5); b.z = clamp(b.z, -8.5, 8.5); this.next('rest', 0.9 / S); }
+            if (!b.hit && hyp(h.x - b.x, h.z - b.z) < 1.25) { b.hit = 1; this.hurt(620); }
+            if (b.t > b.T + 0.55 || Math.abs(b.x) > 5.5 || Math.abs(b.z) > 8.5) { b.x = clamp(b.x, -5.5, 5.5); b.z = clamp(b.z, -8.5, 8.5); this.next('rest', 1.3 / S); }
         } else if (b.act === 'laser') {
             b.face = b.t < 1.1 ? 'angry' : 'laugh';
             b.yaw = angDamp(b.yaw, 0, 6, dt);
             if (b.t > 1.1) {
-                b.a += b.dir * dt * lerp(0.42, 0.78, clamp((b.t - 1.1) / 4, 0, 1));
+                b.a += b.dir * dt * lerp(0.34, 0.58, clamp((b.t - 1.1) / 4, 0, 1));
                 b.ltick -= dt;
                 if (b.t % 0.7 < dt) Snd.play('laser');
                 if (b.ltick <= 0) {
                     for (let i = 0; i < 4; i++) {
                         const a = b.a + (i * Math.PI) / 2, s = Math.sin(a), c = Math.cos(a), dx = h.x - b.x, dz = h.z - b.z, al = dx * s + dz * c, off = Math.abs(dx * c - dz * s);
-                        if (al > 0.6 && off < 0.5 && al < this.ray(b.x, b.z, s, c)) { b.ltick = 0.24; this.hurt(380); break; }
+                        if (al > 0.6 && off < 0.5 && al < this.ray(b.x, b.z, s, c)) { b.ltick = 0.3; this.hurt(240); break; }
                     }
                 }
             }
@@ -4876,7 +5030,7 @@ Scenes.arena = {
         } else if (b.act === 'shield' || b.act === 'last') {
             b.x = damp(b.x, 0, 4, dt); b.z = damp(b.z, b.act === 'last' ? -1.5 : 0, 4, dt);
             b.face = b.act === 'last' ? 'dizzy' : 'grin';
-            if (b.act === 'shield' && this.crystals.length && b.t > 3.4) { b.t = 1.6; this.bolt(b.x, b.z, face, 4.4, 320, 'x'); Snd.play('foe'); }
+            if (b.act === 'shield' && this.crystals.length && b.t > 3.4) { b.t = 1.6; this.bolt(b.x, b.z, face, 3.8, 200, 'x'); Snd.play('foe'); }
         }
     },
     /* Докуда достаёт луч, пока не упрётся в стену */
@@ -4912,7 +5066,7 @@ Scenes.arena = {
             FX.burst(c.x, 0.8, c.z, 16, { c: ['#ff5566', '#ffffff'], v: 5 });
             this.crystals.splice(this.crystals.indexOf(c), 1);
             this.bossSay(pick(['Мимо! Я даже испугаться успел.', 'Подставь в уравнение. Не сходится!', 'Хороший кристалл был. Неправильный, но хороший.']));
-            if (b.act === 'shield') for (let i = 0; i < 8; i++) this.bolt(c.x, c.z, (i * Math.PI) / 4, 4, 300, 'x');
+            if (b.act === 'shield') for (let i = 0; i < 8; i++) this.bolt(c.x, c.z, (i * Math.PI) / 4, 3.6, 180, 'x');
             return;
         }
         Snd.play('glass'); Snd.play('ok'); buzz(50);
@@ -4956,7 +5110,7 @@ Scenes.arena = {
         b.boom = 0; b.nice = 1; Snd.play('pop');
         await UI.say([{ t: 'Ладно. Сдаюсь. Ты нашла икс.', f: 'sad' }, { t: 'Обычно на это уходит сорок пять минут и полстраницы в клетку.', f: 'talk' }, { t: 'Подарок ждёт в лобби. Я его не открывал. Ну, почти.', f: 'nice' }], { skip: true });
         if (!this.alive()) return;
-        d.lv.arena = { t: d.lv.arena ? Math.min(d.lv.arena.t, s.t) : s.t, ko: s.ko };
+        d.lv.arena = { t: d.lv.arena && !d.lv.arena.skip ? Math.min(d.lv.arena.t, s.t) : s.t, ko: s.ko };
         d.time += s.t; d.tries += s.ko;
         if (!s.ko) d.badges.arena = 1;
         delete d.cp.arena;
@@ -5006,7 +5160,7 @@ Scenes.arena = {
         this.fly(dt);
         for (const m of this.marks) m.t += dt;
         this.marks = this.marks.filter((m) => m.t < m.T);
-        for (const i of this.items) { i.t += dt; if (!h.dead && hyp(i.x - h.x, i.z - h.z) < 0.85) { i.got = 1; this.gain(900); Snd.play('pick'); FX.num(h.x, 1.9, h.z, '+900', '#5dff9a', 0.5); } }
+        for (const i of this.items) { i.t += dt; if (!h.dead && hyp(i.x - h.x, i.z - h.z) < 0.85) { i.got = 1; this.gain(HERO.heal); Snd.play('pick'); FX.num(h.x, 1.9, h.z, `+${HERO.heal}`, '#5dff9a', 0.5); } }
         this.items = this.items.filter((i) => !i.got && i.t < 14);
         if (this.packs && !this.foes.length && !h.dead) { if (this.packs.length) this.pack(); else this.cleared(); }
     },
@@ -5025,9 +5179,11 @@ Scenes.arena = {
         if (this.aim) h.yaw = angDamp(h.yaw, Math.atan2(this.aim.x, this.aim.z), 18, dt);
         else if (h.aimT <= 0 && m > 0.12) h.yaw = angDamp(h.yaw, Math.atan2(ix, iz), 14, dt);
         else if (h.aimT <= 0 && ma && !this.rs.on) h.yaw = angDamp(h.yaw, Math.atan2(ma[0], ma[1]), 10, dt);
+        // палец просто лежит справа — стреляет сама, пока есть в кого
+        if (R.on && !R.moved && h.ammo >= 1 && h.cd <= 0 && performance.now() - R.t > HOLD && this.target(GUNS[this.s.gun].range + 1)) this.auto(false);
         const re = GUNS[this.s.gun].reload / (this.has('div') ? 2 : 1);
         if (h.ammo < 3) { h.rel += dt / re; if (h.rel >= 1) { h.rel = 0; h.ammo++; } } else h.rel = 0;
-        if (h.hitT > 3 && h.shotT > 1.4) this.gain(h.max * 0.16 * dt);
+        if (h.hitT > 2.2 && h.shotT > 1) this.gain(h.max * 0.2 * dt);
         const c = this.circle;
         if (c) {
             c.t += dt; c.tick -= dt;
@@ -5266,10 +5422,10 @@ Object.assign(Scenes.arena, {
             G.pop();
         }
         for (const c of this.crystals) {
-            const k = ease.back(clamp(c.t * 3, 0, 1)), s = G.text(String(c.v).replace('-', '−'), { px: 96 }), q = 1.15 * k;
+            const tip = c.ok && cheat('hint'), k = ease.back(clamp(c.t * 3, 0, 1)), s = G.text(String(c.v).replace('-', '−'), { px: 96 }), q = 1.15 * k;
             G.push(); G.move(c.x, 0, c.z); G.scale(k); G.cyl(0, 0.08, 0, 0.62, 0.16, '#ffffff', { o: 0.04 });
-            G.push(); G.move(0, 0.95 + Math.sin(t * 3 + c.x) * 0.06, 0); G.ry(t * 1.4); G.gem(0, 0, 0, 0.5, 1.25, '#5fd0ff', { o: 0.045, g: 0.9, e: 0.25 }); G.pop(); G.pop();
-            G.glow(c.x, 0.9, c.z, 3, '#8fe3ff', 0.5); G.bill(s, c.x, 2.15, c.z, (q * s.w) / s.h, q);
+            G.push(); G.move(0, 0.95 + Math.sin(t * 3 + c.x) * 0.06, 0); G.ry(t * 1.4); G.gem(0, 0, 0, 0.5, 1.25, tip ? '#5fdc7a' : '#5fd0ff', { o: 0.045, g: 0.9, e: 0.25 }); G.pop(); G.pop();
+            G.glow(c.x, 0.9, c.z, 3, tip ? '#5dffa0' : '#8fe3ff', tip ? 0.9 : 0.5); G.bill(s, c.x, 2.15, c.z, (q * s.w) / s.h, q);
         }
     },
 
@@ -5500,17 +5656,30 @@ const Game = {
         this.scene.enter(arg);
     },
 
-    /* Пауза для уровней с управлением */
+    /* Пауза на уровнях. На экране награды останавливать уже нечего */
     async pause() {
-        if (this.paused || this.busy || !this.scene.pausable) return;
+        if (this.paused || this.busy || !this.scene.pausable || $('#top .rew')) return;
         this.paused = true;
         Voice.stop();
-        const s = this.scene;
-        const i = await UI.ask('Пауза', '', [['Дальше', 'y'], [Snd.on ? 'Выключить звук' : 'Включить звук', 'n'], ['В лобби', 'n']]);
+        const s = this.scene, list = [['Дальше', 'y'], ['Читы', 'r', 'cheats'], ['В лобби', 'n', 'lobby']];
+        // в шоу и у сейфа кнопка звука и так на виду
+        if (!$('#ui .snd')) list.splice(2, 0, [Snd.on ? 'Выключить звук' : 'Включить звук', 'n', 'sound']);
+        const act = list[await UI.ask('Пауза', '', list)][2];
+        if (this.scene !== s) return;
+        const skip = act === 'cheats' && await Cheats.open(true);
         if (this.scene !== s) return;
         this.paused = false;
-        if (i === 1) { Snd.on = !Snd.on; Store.d.sound = Snd.on; Store.save(); this.pause(); }
-        if (i === 2) this.go('lobby');
+        if (skip) this.skip();
+        if (act === 'sound') { Snd.on = !Snd.on; Store.d.sound = Snd.on; Store.save(); this.pause(); }
+        if (act === 'lobby') this.go('lobby');
+    },
+    /* Чит: уровень засчитан без боя, кусок кода выдаёт лобби */
+    skip() {
+        const d = Store.d, i = LEVELS.findIndex((l) => l.id === this.name), id = LEVELS[i].id, first = !d.lv[id];
+        if (first) d.lv[id] = { skip: 1 };
+        for (const k of Object.keys(d.cp)) if (k.startsWith(id)) delete d.cp[k];
+        Store.save();
+        this.go('lobby', first ? { prize: i } : undefined);
     },
 };
 
@@ -5563,6 +5732,7 @@ function frame(now) {
 async function boot() {
     const d = Store.load(), bar = $('#boot .bar b'), msg = $('#boot p');
     Snd.on = d.sound;
+    Cheats.apply();
     const step = (p, t) => { bar.style.width = `${p}%`; bar.style.transition = 'width .35s'; if (t) msg.textContent = t; };
     step(20, 'Заворачиваем подарок…');
     try { await Promise.race([Promise.all([...document.fonts].map((f) => f.load())), wait(4000)]); } catch (e) { /* системный шрифт тоже сгодится */ }
