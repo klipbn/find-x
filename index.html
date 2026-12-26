@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="google" content="notranslate">
 <meta name="theme-color" content="#10163a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
@@ -49,7 +50,9 @@ sup { font-size: .62em; line-height: 0; vertical-align: .72em; margin-left: .04e
 /* ---------- буквы ---------- */
 .t { font: 900 34px/.98 var(--fx); text-transform: uppercase; color: #fff; letter-spacing: .005em; -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; filter: drop-shadow(0 .07em 0 var(--ink)); }
 .t.y { color: var(--y); } .t.r { color: #ff5566; } .t.g { color: #5df08d; } .t.c { color: #6fd4ff; }
-.sub { font-size: 15px; color: #d4dcff; }
+.sub, .ear { padding: 5px 13px; border-radius: 11px; background: rgba(16, 22, 58, .72); font-size: min(15px, 4.2vw); color: #e6ebff; }
+.ear { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.ear svg { width: 24px; height: 24px; flex: none; }
 
 /* ---------- кирпичик-кнопка ---------- */
 .btn {
@@ -331,6 +334,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .72em; margin-left: .04e
 .tick .bd .has { background: #fff; box-shadow: 0 0 0 2px var(--ink); } .tick .bd .has svg { opacity: 1; filter: none; }
 .tick .bd em { flex: 1; text-align: right; font: 900 20px/1 var(--fx); } .tick .bd em small { display: block; margin-top: 2px; font: 700 11px/1 var(--tx); opacity: .7; }
 .fin .who { font-weight: 700; margin-top: 2px; } .fin .big { font-size: 31px; min-height: 62px; } .fin .sg { font-weight: 700; margin-top: 2px; }
+.fin .cr { font-size: 11px; color: #9fb0ea; margin: 6px 0 -4px; }
 @media (max-height: 700px) { .fin { gap: 7px; max-height: 82%; } .tick .hd { grid-template-columns: 66px 1fr; padding: 9px 12px 7px; } .tick .hd i { height: 66px; } .tick .hd b { font-size: 25px; } .tick .cd { padding: 8px 14px 9px; } .tick .bd { padding: 7px 12px 13px; } .tick .bd button { width: 33px; height: 33px; } .fin .big { min-height: 54px; font-size: 26px; } }
 
 </style>
@@ -348,6 +352,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .72em; margin-left: .04e
 <noscript>Для игры нужен JavaScript.</noscript>
 <script>
 'use strict';
+const PACKS = {"fx": "86eae58f", "m-sneak": "424a5741", "m-lobby": "47dd2272", "m-run": "477af2e6", "m-quiz": "df6914da", "m-safe": "1246f081", "m-fight": "d079f946", "m-boss": "5e128f82", "m-party": "88593a71", "v-intro": "5637b0f0", "v-main": "ccc4ca0d", "v-obby": "4e2ca79a", "v-quiz": "e832fd33", "v-safe": "fd6f2c2a", "v-arena": "2bacd707", "v-finale": "d73db9ed"}; // наборы записей и отпечатки их содержимого
 /*
  * НАСТРОЙКИ ПОДАРКА — всё, что может захотеться поменять, лежит здесь.
  * После правки выполнить: python3 build.py
@@ -1933,29 +1938,76 @@ function weapon(id) {
     }
 }
 
-/* Звук целиком синтезируется в Web Audio: эффекты и четыре короткие петли музыки. */
+/* Записи приходят наборами audio/<имя>.js: обычный <script> работает и по https, и с диска.
+   Список наборов с отпечатками содержимого (PACKS) вставляет build.py. Нет набора — вернётся null. */
+const Pack = (() => {
+    const all = typeof PACKS === 'undefined' ? {} : PACKS, data = {}, got = {};
+    globalThis.PACK = (name, d) => { data[name] = d; if (name.startsWith('v-')) Voice.put(d); };
+    function load(name) {
+        if (!got[name]) {
+            got[name] = new Promise((done) => {
+                if (!all[name]) { done(null); return; }
+                const go = (left) => {
+                    const s = el('script');
+                    s.src = `audio/${name}.js?${all[name]}`;
+                    s.onload = () => { s.remove(); done(data[name] || null); };
+                    s.onerror = () => { s.remove(); if (left) setTimeout(go, 1500, left - 1); else { got[name] = null; done(null); } };
+                    document.head.append(s);
+                };
+                go(2);
+            });
+        }
+        return got[name];
+    }
+    /* Загрузить всё перечисленное, но ждать не дольше ms: игра важнее озвучки */
+    const want = (names, ms = 0) => Promise.race([Promise.all(names.map(load)), wait(ms)]);
+
+    /* mp3 в base64 → звук. Работает и до первого касания, когда обычный AudioContext ещё нельзя */
+    let dec = null;
+    function decode(b64) {
+        return new Promise((done) => {
+            try {
+                const s = atob(b64), a = new Uint8Array(s.length), C = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+                for (let i = 0; i < a.length; i++) a[i] = s.charCodeAt(i);
+                dec = dec || new C(2, 1, 44100);
+                const p = dec.decodeAudioData(a.buffer, done, () => done(null));
+                if (p && p.catch) p.catch(() => done(null));
+            } catch (e) { done(null); }
+        });
+    }
+    return { load, want, decode, has: (n) => !!all[n] };
+})();
+
+/* Эффекты и музыка. Главное — записи; синтезатор ниже запасной, на случай плохой связи. */
 const Snd = (() => {
-    let ac = null, master, mus, sfx, noiseBuf, song = null, step = 0, nextT = 0, songName = '';
+    let ac = null, master, mus, sfx, vox, duckG, noiseBuf, song = null, step = 0, nextT = 0, songName = '';
     let on = true;
 
+    /* На iPhone звук страницы глохнет вместе со звонком. «playback» просит играть и в беззвучном режиме, как видео. */
+    function session() {
+        try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'ambient'; } catch (e) { /* старый iOS: поможет переключатель сбоку */ }
+    }
     function unlock() {
         try {
             if (!ac) {
                 const AC = window.AudioContext || window.webkitAudioContext;
                 if (!AC) return;
+                session();
                 ac = new AC();
-                const comp = ac.createDynamicsCompressor();
-                comp.threshold.value = -14;
-                comp.ratio.value = 5;
+                const comp = ac.createDynamicsCompressor(); // только страховка от перегруза: сами записи уже сведены
+                comp.threshold.value = -5; comp.knee.value = 4; comp.ratio.value = 14; comp.attack.value = 0.002; comp.release.value = 0.12;
                 comp.connect(ac.destination);
                 master = ac.createGain(); master.gain.value = on ? 0.9 : 0; master.connect(comp);
-                mus = ac.createGain(); mus.gain.value = 0.3; mus.connect(master);
+                duckG = ac.createGain(); duckG.connect(master);
+                mus = ac.createGain(); mus.gain.value = 0.4; mus.connect(duckG);
                 sfx = ac.createGain(); sfx.gain.value = 0.75; sfx.connect(master);
+                vox = ac.createGain(); vox.connect(master);
                 noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
                 const d = noiseBuf.getChannelData(0);
                 for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
             }
             if (ac.state !== 'running' && !document.hidden) ac.resume();
+            if (tune.wait) { const w = tune.wait; tune.wait = null; w(); }
         } catch (e) { ac = null; }
     }
 
@@ -2121,22 +2173,199 @@ const Snd = (() => {
     }
     setInterval(pump, 40);
 
+    /* ---------- записи ---------- */
+    /* Набор fx: имя → [варианты mp3]. Варианты чередуются, чтобы шаги и удары не звучали как из пулемёта. */
+    const REC = {}, last = {};
+    const DENSE = { hit: 0.05, foe: 0.07, step: 0.09, shot0: 0.05, shot1: 0.05, ko: 0.05, gem: 0.03, land: 0.08, purr: 1.7, meow: 0.5 }; // не чаще, секунд
+    const LOOSE = { hit: 0.09, foe: 0.08, step: 0.1, land: 0.08, shot0: 0.05, shot1: 0.05, shot2: 0.06, ko: 0.07, jump: 0.05, glass: 0.06, tap: 0.03, hurt: 0.05 }; // разброс высоты
+    Pack.load('fx').then(async (d) => {
+        for (const name in d || {}) {
+            const bufs = (await Promise.all(d[name].map(Pack.decode))).filter(Boolean);
+            // кодек добавляет в начало немного тишины — пропускаем её, чтобы звук не отставал от касания
+            if (bufs.length) REC[name] = bufs.map((b) => { const c = b.getChannelData(0), n = Math.min(c.length, 4000); let i = 0; while (i < n && Math.abs(c[i]) < 0.004) i++; return [b, i < n ? Math.max(0, i / b.sampleRate - 0.002) : 0]; });
+        }
+    });
+    function rec(name, rate = 1, vol = 1, k = -1) {
+        const v = REC[name], t = ac.currentTime, l = last[name] || (last[name] = { t: -9, i: -1 });
+        if (t - l.t < (DENSE[name] || 0)) return;
+        l.t = t;
+        l.i = k >= 0 ? Math.min(k, v.length - 1) : v.length > 1 ? (l.i + irnd(1, v.length - 1)) % v.length : 0;
+        const [b, lead] = v[l.i], s = ac.createBufferSource();
+        s.buffer = b;
+        s.playbackRate.value = rate * (1 + rnd(-1, 1) * (LOOSE[name] || 0));
+        if (vol === 1) s.connect(sfx); else { const g = ac.createGain(); g.gain.value = vol; s.connect(g); g.connect(sfx); }
+        s.start(0, lead);
+    }
+    // записи, у которых есть аргумент
+    const RECA = {
+        gem: (n = 0) => rec('gem', Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16][n % 8] / 12)),
+        rarity: (n = 0, v = 1) => rec('rarity', 1, v, n),
+        slam: (v = 1) => rec('slam', 1, v),
+    };
+
+    /* ---------- музыка в записи ---------- */
+    /* В файле петля лежит с запасом с обеих сторон (pre секунд), поэтому задержка кодека шов не портит */
+    const tune = { src: null, g: null, t0: 0, bpm: 0, wait: null };
+    const SPARE = { sneak: 'quiz', safe: 'quiz', boss: 'fight', party: 'lobby' }; // чем заменить, если запись не пришла
+    function hold(sec) {
+        const { src, g } = tune;
+        tune.src = null; tune.bpm = 0; tune.wait = null; song = null;
+        if (!src) return;
+        g.gain.cancelScheduledValues(ac.currentTime);
+        g.gain.setTargetAtTime(0, ac.currentTime, sec / 3);
+        src.stop(ac.currentTime + sec * 1.6);
+    }
+    async function music(name) {
+        if (name === songName) return;
+        songName = name;
+        hold(0.35);
+        if (!name) return;
+        const d = await Pack.load(`m-${name}`), b = d && songName === name ? await Pack.decode(d.a) : null;
+        if (songName !== name) return;
+        const start = () => {
+            if (songName !== name) return;
+            if (!b) { song = SONGS[name] || SONGS[SPARE[name]] || null; step = 0; nextT = ac.currentTime + 0.1; return; }
+            const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + 0.06;
+            s.buffer = b; s.loop = true; s.loopStart = d.pre; s.loopEnd = d.pre + d.len;
+            g.gain.value = d.v || 1;
+            s.connect(g); g.connect(mus);
+            s.start(t, d.pre);
+            Object.assign(tune, { src: s, g, t0: t, bpm: d.bpm });
+        };
+        if (ac) start(); else tune.wait = start; // до первого касания звука в браузере нет
+    }
+
     return {
         songs: SONGS,
         unlock,
-        play(name, ...a) { if (on && live() && FXS[name]) FXS[name](...a); },
-        music(name) {
-            if (name === songName) return;
-            songName = name;
-            song = SONGS[name] || null;
-            step = 0;
-            nextT = ac ? ac.currentTime + 0.12 : 0;
+        play(name, ...a) {
+            if (!on || !live()) return;
+            if (REC[name]) (RECA[name] || (() => rec(name)))(...a);
+            else if (FXS[name]) FXS[name](...a);
         },
+        music,
         get on() { return on; },
-        set on(v) { on = v; if (master) master.gain.setTargetAtTime(v ? 0.9 : 0, ac.currentTime, 0.03); },
+        set on(v) { on = v; if (master) master.gain.setTargetAtTime(v ? 0.9 : 0, ac.currentTime, 0.03); session(); if (!v) Voice.stop(); },
         hush(h) { if (ac) { if (h) ac.suspend(); else ac.resume(); } },
-        get beat() { return song && ac ? (ac.currentTime * song.bpm) / 60 : performance.now() / 500; },
+        get beat() { return tune.src ? Math.max(0, ac.currentTime - tune.t0) * (tune.bpm / 60) : song && ac ? (ac.currentTime * song.bpm) / 60 : performance.now() / 500; },
+        /* Для голоса: контекст, шина и приглушение музыки под речь */
+        get ctx() { return on && live() ? ac : null; },
+        get vox() { return vox; },
+        /* Пока говорят, музыка заметно тише, эффекты — чуть-чуть */
+        duck(h) {
+            if (!duckG) return;
+            const t = ac.currentTime, k = h ? 0.05 : 0.28;
+            duckG.gain.setTargetAtTime(h ? 0.3 : 1, t, k);
+            sfx.gain.setTargetAtTime(h ? 0.53 : 0.75, t, k);
+        },
         names: Object.keys(FXS),
+    };
+})();
+
+/* Озвучка. Реплика ищется по тексту, который видно на экране: нет записи — игра идёт как раньше, с писком. */
+const Voice = (() => {
+    const clips = {}, ready = new Map(); // текст → [mp3, секунды, кто говорит]; последние расшифрованные
+    let cur = null, line = [], turn = 0, ends = [], meter = null, wave = null;
+
+    /* Сколько секунд длится реплика; 0 — записи нет или звук выключен */
+    const len = (t) => (Snd.ctx && clips[t] ? clips[t][1] : 0);
+
+    function warm(t) {
+        if (!clips[t]) return Promise.resolve(null);
+        if (!ready.has(t)) {
+            ready.set(t, Pack.decode(clips[t][0]));
+            if (ready.size > 14) ready.delete(ready.keys().next().value);
+        }
+        return ready.get(t);
+    }
+
+    function quiet() {
+        if (!cur) return;
+        const { s, g } = cur, t = s.context.currentTime;
+        cur = null;
+        s.onended = null;
+        g.gain.setTargetAtTime(0, t, 0.02);
+        s.stop(t + 0.12);
+    }
+    function finish() {
+        line = [];
+        Snd.duck(false);
+        const e = ends;
+        ends = [];
+        e.forEach((f) => f());
+    }
+    function stop() {
+        turn++;
+        quiet();
+        if (line.length || ends.length) finish();
+    }
+
+    async function next(my) {
+        if (my !== turn) return;
+        const t = line[0], ac = Snd.ctx;
+        if (!t || !ac) { finish(); return; }
+        const b = await warm(t);
+        if (my !== turn) return;
+        if (!b || !Snd.ctx) { line.shift(); next(my); return; }
+        const s = ac.createBufferSource(), g = ac.createGain();
+        if (!meter || meter.context !== ac) { meter = ac.createAnalyser(); meter.fftSize = 512; wave = new Uint8Array(512); meter.connect(Snd.vox); }
+        s.buffer = b;
+        s.connect(g); g.connect(meter);
+        cur = { s, g, end: ac.currentTime + b.duration };
+        Snd.duck(true);
+        const go = () => {
+            clearTimeout(guard);
+            if (my !== turn) return;
+            cur = null;
+            line.shift();
+            next(my);
+        };
+        s.onended = go;
+        // звонок или блокировка экрана могут остановить звук без события — не ждём вечно
+        const guard = setTimeout(() => { if (ac.state === 'running') go(); }, b.duration * 1000 + 1500);
+        s.start();
+    }
+
+    /* Сказать одну или несколько реплик подряд, прервав предыдущую. Возвращает общую длину в секундах. */
+    function say(...texts) {
+        const list = texts.filter((t) => t && len(t));
+        if (!list.length) return 0;
+        stop();
+        line = list;
+        next(turn);
+        return list.reduce((a, t) => a + len(t), 0);
+    }
+    /* Договорить начатое и только потом сказать это. То, что ждало раньше, уже неактуально. */
+    function add(...texts) {
+        if (!line.length) return say(...texts);
+        const list = texts.filter((t) => t && len(t));
+        line = [line[0], ...list];
+        return list.reduce((a, t) => a + len(t), 0);
+    }
+    /* Если до конца реплики остались мгновения — дождаться, иначе перебить */
+    const soon = (...texts) => (cur && Snd.ctx && cur.end - Snd.ctx.currentTime < 1.2 ? add(...texts) : say(...texts));
+    /* Смех Икса */
+    const laugh = () => say(pick(['@laugh1', '@laugh2', '@laugh3'])) || Snd.play('laugh');
+
+    /* Подождать не меньше ms и дать договорить */
+    const after = (ms) => Promise.all([wait(ms), done()]);
+
+    /* Обещание, которое выполнится, когда всё сказано или прервано */
+    const done = () => new Promise((r) => { if (line.length) ends.push(r); else r(); });
+
+    return {
+        put: (d) => Object.assign(clips, d),
+        warm, say, add, soon, stop, len, done, after, laugh,
+        get busy() { return line.length > 0; },
+        get who() { return line.length && clips[line[0]] ? clips[line[0]][2] : ''; },
+        /* Открыт ли сейчас рот: по громкости самой записи */
+        get mouth() {
+            if (!cur || !meter) return false;
+            meter.getByteTimeDomainData(wave);
+            let m = 0;
+            for (let i = 0; i < wave.length; i += 4) m = Math.max(m, Math.abs(wave[i] - 128));
+            return m > 14;
+        },
     };
 })();
 
@@ -2181,7 +2410,10 @@ const UI = (() => {
         ui().append(e);
         return e;
     }
-    const clear = () => { ui().innerHTML = ''; top().innerHTML = ''; $('#pads').innerHTML = ''; };
+    const clear = () => {
+        ui().innerHTML = ''; top().innerHTML = ''; $('#pads').innerHTML = '';
+        Object.assign(talk, { who: '', face: '', busy: false }); // сцену сменили посреди диалога
+    };
 
     /* Нажатие со звуком; кнопки внутри появляющихся экранов не ловят «сквозной» тап */
     function tap(e, fn, snd = 'tap') {
@@ -2196,6 +2428,9 @@ const UI = (() => {
         });
     }
 
+    /* Прочитать подпись вслух, если для неё есть запись. Диалог важнее: его подписи не перебивают. */
+    const voice = (...keys) => (talk.who ? 0 : Voice.soon(keys.find((k) => Voice.len(k))));
+
     /* at — отступ сверху в пикселях, если обычное место занято */
     const hush = () => top().querySelectorAll('.toast').forEach((x) => x.remove());
     function toast(text, at) {
@@ -2203,10 +2438,11 @@ const UI = (() => {
         const e = el('div', 'toast', rich(esc(text)));
         if (at) e.style.top = `${at}px`;
         top().append(e);
-        later(e, 2600);
+        later(e, Math.max(2600, voice(text) * 1000 + 500));
     }
     function banner(text, small = '', cls = 'y') {
         hush();
+        voice(text, `${text} ${small}`);
         top().querySelectorAll('.banner').forEach((x) => x.remove());
         const e = el('div', `banner t ${cls}`, rich(esc(text)) + (small ? `<small>${rich(esc(small))}</small>` : ''));
         top().append(e);
@@ -2215,9 +2451,16 @@ const UI = (() => {
 
     /* ---------- диалоги ---------- */
     const WHO = { x: ['ИКС', '#ff3b4e'], cat: ['Кеша', '#7d8a99'], me: ['', '#ff5d8f'], sys: ['', '#35bdff'] };
-    const talk = { who: '', face: '', busy: false };
+    const talk = { who: '', face: '', busy: false }; // busy — реплика ещё звучит или печатается
+    /* Лицо Икса: рот двигается по громкости голоса, а без озвучки — просто хлопает */
+    const xface = (idle) => {
+        const face = talk.who === 'x' ? talk.face || idle : idle;
+        if (Voice.who === 'x') return Voice.mouth ? 'talk' : face;
+        return talk.who === 'x' && talk.busy && !Voice.busy && (performance.now() / 111) % 1 > 0.5 ? 'talk' : face;
+    };
 
-    /* lines: [{ w:'x', t:'текст', f:'laugh' }]. Возвращает промис; тап ускоряет или листает дальше. */
+    /* lines: [{ w:'x', t:'текст', f:'laugh' }]. Возвращает промис; тап ускоряет или листает дальше.
+       Если реплика озвучена, текст печатается со скоростью голоса. auto — сколько мс подождать и перейти дальше самому. */
     function say(lines, opt = {}) {
         return new Promise((done) => {
             const wrap = el('div', 'tapall'), box = el('div', 'talk card in', '<b class="who"></b><span></span><u></u>');
@@ -2229,7 +2472,14 @@ const UI = (() => {
             }
             top().append(wrap);
             const name = $('.who', box), out = $('span', box);
-            let i = -1, pos = 0, text = '', timer = 0, over = false;
+            let i = -1, pos = 0, text = '', timer = 0, over = false, pace = 1, said = false;
+            const stopAt = (ch) => (/[.!?…]/.test(ch) ? 210 : ch === ',' ? 110 : 24);
+            const typed = () => {
+                box.classList.add('done');
+                if (!said) talk.busy = false;
+                const a = lines[i].auto;
+                if (a) timer = setTimeout(next, a);
+            };
             const tick = () => {
                 if (over || !wrap.isConnected) return;
                 pos++;
@@ -2237,9 +2487,9 @@ const UI = (() => {
                 // степени ^{..} показываем целиком
                 if (ch === '^') pos = text.indexOf('}', pos) + 1;
                 out.innerHTML = `${rich(esc(text.slice(0, pos)))}<s>${rich(esc(text.slice(pos)))}</s>`; // хвост невидим, но место занимает: слова не прыгают
-                if (pos % 2 && ch !== ' ') Snd.play('talk', talk.who);
-                if (pos >= text.length) { talk.busy = false; box.classList.add('done'); return; }
-                timer = setTimeout(tick, /[.!?…]/.test(ch) ? 210 : ch === ',' ? 110 : 24);
+                if (!said && pos % 2 && ch !== ' ') Snd.play('talk', talk.who);
+                if (pos >= text.length) { typed(); return; }
+                timer = setTimeout(tick, stopAt(ch) * pace);
             };
             const next = () => {
                 if (++i >= lines.length) { finish(); return; }
@@ -2250,7 +2500,14 @@ const UI = (() => {
                 box.style.setProperty('--k', w[1]);
                 box.classList.remove('done');
                 text = l.t; pos = 0; out.textContent = '';
-                if (l.s) Snd.play(l.s);
+                const sec = Voice.say(text), me = i;
+                said = sec > 0;
+                // к концу фразы текст уже на экране: печать чуть обгоняет голос
+                pace = said ? (sec * 860) / [...text.slice(0, -1)].reduce((a, ch) => a + stopAt(ch), 1) : 1;
+                if (said) Voice.done().then(() => { if (!over && i === me) talk.busy = false; });
+                else Voice.stop();
+                if (lines[i + 1]) Voice.warm(lines[i + 1].t);
+                if (l.s && !(said && l.s === 'laugh')) Snd.play(l.s); // смех уже есть в самой записи
                 if (opt.on) opt.on(i, l);
                 tick();
             };
@@ -2259,15 +2516,20 @@ const UI = (() => {
                 over = true;
                 clearTimeout(timer);
                 talk.busy = false; talk.who = ''; talk.face = '';
+                Voice.stop();
                 wrap.remove();
                 done();
             };
             let born = performance.now();
-            wrap.addEventListener('click', () => {
+            wrap.addEventListener('click', (ev) => {
                 Snd.unlock();
+                // «Звук» и «Пауза» видны из-под диалога — значит, и работать должны
+                const b = [...ui().querySelectorAll('.snd, #pause')].find((x) => { const r = x.getBoundingClientRect(); return ev.clientX > r.left - 6 && ev.clientX < r.right + 6 && ev.clientY > r.top - 6 && ev.clientY < r.bottom + 6; });
+                if (b) { b.click(); return; }
                 if (performance.now() - born < 160) return;
                 born = performance.now();
-                if (pos < text.length) { clearTimeout(timer); pos = text.length; out.innerHTML = rich(esc(text)); talk.busy = false; box.classList.add('done'); } else { Snd.play('tap'); next(); }
+                clearTimeout(timer);
+                if (pos < text.length) { pos = text.length; out.innerHTML = rich(esc(text)); typed(); } else { Snd.play('tap'); next(); }
             });
             next();
         });
@@ -2288,7 +2550,7 @@ const UI = (() => {
     }
 
     function soundBtn() {
-        const b = el('button', 'btn n ico', Snd.on ? I.sound : I.mute);
+        const b = el('button', 'btn n ico snd', Snd.on ? I.sound : I.mute);
         b.setAttribute('aria-label', 'Звук');
         tap(b, () => {
             Snd.on = !Snd.on;
@@ -2325,7 +2587,7 @@ const UI = (() => {
         return [head ? span(head)[1] : 20, lo];
     }
 
-    return { show, clear, tap, toast, hush, banner, say, ask, talk, soundBtn, copy, band };
+    return { show, clear, tap, toast, hush, banner, say, ask, talk, xface, soundBtn, copy, band };
 })();
 
 /* ---------- управление ---------- */
@@ -2493,18 +2755,26 @@ Scenes.intro = {
     env: G.makeEnv({ ...ENV_NIGHT, shR: 7, focus: [0, 1, 0] }),
     enter() {
         Object.assign(this, { st: 0, t: 0, k: 0, open: 0, x: null, title: 0, cam: 0 });
-        const e = UI.show(`
+        const e = this.show(`
             <div class="grow"></div>
             <div class="center" style="display:grid;gap:14px;justify-items:center">
-                <div class="t y in" style="font-size:58px">${esc(CONFIG.name)}, это тебе</div>
+                <div class="t y in" style="font-size:min(58px,14.2vw)">${esc(CONFIG.name)}, это тебе</div>
                 <button class="btn y big stud pulse" id="open" style="max-width:340px;margin-top:10px">Открыть</button>
+                <p class="ear in" style="animation-delay:.5s">${I.sound}Включи звук: тут разговаривают</p>
             </div>`);
-        UI.tap($('#open', e), () => { e.remove(); this.run(); }, '');
+        UI.tap($('#open', e), () => { this.show(''); this.run(); }, '');
+    },
+    /* Экран вступления с кнопкой звука в углу */
+    show(html) {
+        const e = UI.show(`<div class="top"><div class="grow"></div></div>${html}`);
+        $('.top', e).append(UI.soundBtn());
+        return e;
     },
     async run() {
         Snd.unlock();
         await wait(60);
         Snd.music('');
+        Voice.say(`${CONFIG.name}, это тебе`);
         this.st = 1;
         for (let i = 0; i < 3; i++) { this.k = 1; Snd.play('tick'); Snd.play('hit'); buzz(20); await wait(330 - i * 60); }
         this.st = 2;
@@ -2520,8 +2790,7 @@ Scenes.intro = {
         FX.ring(1.15, 0.05, 0.4, 2, '#ffffff');
         FX.burst(1.15, 0.1, 0.4, 14, { c: '#ffffff', v: 3, s: 0.14 });
         await wait(350);
-        Snd.play('laugh');
-        Snd.music('quiz');
+        Snd.music('sneak');
         await UI.say([
             { t: 'Ха! Опоздала. Подарок уже у меня.', f: 'laugh' },
             { t: 'Не узнала? Я — ИКС. Тот самый, которого ты каждый день ищешь на алгебре.', f: 'grin' },
@@ -2535,8 +2804,9 @@ Scenes.intro = {
         Snd.music('lobby');
         Snd.play('slam');
         this.title = 1;
+        Voice.say('Найди Икс');
         G.cam.shake = 0.25;
-        const e = UI.show(`
+        const e = this.show(`
             <div class="grow"></div>
             <div class="center" style="display:grid;gap:4px;justify-items:center;margin-bottom:6vh">
                 <div class="t logo pop" style="font-size:min(27vw,17vh,170px)">Найди</div>
@@ -2575,7 +2845,7 @@ Scenes.intro = {
             const u = clamp(this.x.t / 0.62, 0, 1), fly = this.x.fly || 0;
             const x = lerp(0, 1.15, u), y = lerp(0.8, 0, u) + Math.sin(u * Math.PI) * 2.3 + fly * fly * 16;
             this.xy = y;
-            const talk = UI.talk, f = talk.who === 'x' ? (talk.busy ? (t * 9 % 1 > 0.5 ? 'talk' : talk.face || 'grin') : talk.face || 'grin') : 'grin';
+            const talk = UI.talk, f = UI.xface('grin');
             G.push(); G.move(x, y, lerp(0, 0.4, u)); G.scale(0.3 + 0.62 * u); G.rz((1 - u) * 6);
             xman({ t, face: u < 1 ? 'laugh' : f, laugh: talk.face === 'laugh', yaw: -0.18, arms: fly ? [0.4, -0.4] : undefined, hold: () => { G.move(0, 0.3, 0); G.ry(t); gift(0.72, '#35c9ff', '#ffcf1f', 0, t, 0.25); } });
             G.pop();
@@ -2690,12 +2960,14 @@ Scenes.editor = {
 
 /* Лобби: герой на заснеженном острове, дорожка уровней и собранная часть кода. */
 const LEVELS = [
-    { id: 'obby', n: 'Обби', d: 'Беги, прыгай, не падай. А если падать, то красиво.' },
-    { id: 'quiz', n: 'Шоу Икса', d: '10 вопросов: Roblox, Brawl Stars и немного матики.' },
-    { id: 'safe', n: 'Сейф', d: 'Пять замков. Капча, простые числа и «собери 27».' },
-    { id: 'arena', n: 'Арена', d: 'Три волны и босс. Вопросов больше не будет. Почти.' },
+    { id: 'obby', packs: ['v-obby', 'm-run'], n: 'Обби', d: 'Беги, прыгай, не падай. А если падать, то красиво.' },
+    { id: 'quiz', packs: ['v-quiz', 'm-quiz'], n: 'Шоу Икса', d: '10 вопросов: Roblox, Brawl Stars и немного матики.' },
+    { id: 'safe', packs: ['v-safe', 'm-safe'], n: 'Сейф', d: 'Пять замков. Капча, простые числа и «собери 27».' },
+    { id: 'arena', packs: ['v-arena', 'm-fight', 'm-boss'], n: 'Арена', d: 'Три волны и босс. Вопросов больше не будет. Почти.' },
 ];
 
+const told = new Set(); // что уже объявляли в лобби
+const packs = (i) => (i < 4 ? LEVELS[i].packs : ['v-finale', 'm-party']);
 const doneCount = () => LEVELS.filter((l) => Store.d.lv[l.id]).length;
 
 /* Полоска кода: открытые слова и заглушки */
@@ -2721,23 +2993,33 @@ Scenes.lobby = {
             </div>`);
         $('.top', e).append(UI.soundBtn());
         const start = (i) => {
-            if (i === 4) { if (all) Game.go('finale'); else { Snd.play('no'); UI.toast('Подарок у Икса. Сначала пройди все уровни.'); } return; }
+            if (i === 4) { if (all) go('finale', i); else { Snd.play('no'); UI.toast('Подарок у Икса. Сначала пройди все уровни.'); } return; }
             if (i > n) { Snd.play('no'); UI.toast(`Закрыто. Сначала уровень «${LEVELS[n].n}».`); return; }
-            Game.go(LEVELS[i].id);
+            go(LEVELS[i].id, i);
         };
+        // обычно всё уже загружено; при повторном заходе ждём запись не дольше трёх секунд
+        const go = async (name, i) => { Voice.stop(); await Pack.want(packs(i), 3000); if (Game.scene === this) Game.go(name); };
         UI.tap($('#play', e), () => start(all ? 4 : n));
         UI.tap($('#look', e), () => Game.go('editor'));
         e.querySelectorAll('.road button').forEach((b) => UI.tap(b, () => start(+b.dataset.i)));
         $('#poke', e).addEventListener('click', (ev) => this.poke(ev));
+        // объявление уровня — один раз за посещение страницы
+        const here = () => Game.scene === this, tell = all ? $('.desc', e).textContent : `@lv${n}`;
+        const announce = () => { if (here() && !told.has(tell) && Voice.say(tell)) told.add(tell); };
         // реплика Кеши — один раз на каждый этап
-        if (!d.gift && d.cp.cat !== n && CONFIG.cat[n]) {
-            setTimeout(() => {
-                if (Game.scene !== this) return;
+        setTimeout(async () => {
+            await Pack.want(['v-main'], 2500);
+            if (!here()) return;
+            if (!d.gift && d.cp.cat !== n && CONFIG.cat[n]) {
                 d.cp.cat = n; Store.save();
                 const [a, b] = CONFIG.cat[n];
-                UI.say([{ w: 'cat', t: a, s: 'meow' }, { w: 'cat', t: b }]);
-            }, 700);
-        }
+                await UI.say([{ w: 'cat', t: a, s: a === '…' ? '' : 'meow', auto: 750 }, { w: 'cat', t: b }]);
+                await wait(250);
+            }
+            announce();
+        }, 700);
+        // пока она в лобби, подгружаем голос и музыку следующего уровня
+        Pack.want(['m-lobby', 'v-main', ...packs(all ? 4 : n)]);
     },
     poke(ev) {
         const r = $('#app').getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
@@ -2745,7 +3027,7 @@ Scenes.lobby = {
         const L = Store.d.look, at = L.pet === 0 ? [1.3, 0.6, 1.1] : [-1.4, 0.6, 1];
         if (near(at, 56)) {
             this.cat = 1; this.taps++;
-            Snd.play('meow', 0);
+            Snd.play(this.taps % 4 === 1 ? 'meow' : 'purr');
             FX.burst(at[0], 1.3, at[2], 5, { c: '#ff6fb5', v: 2, up: 2, g: 5, s: 0.12 });
             if (this.taps === 5) UI.toast('Кеша делает вид, что ему не нравится');
             if (this.taps === 27) { UI.toast('27 поглаживаний. Кеша тайно доволен.'); Store.d.badges.cat = 1; Store.save(); Snd.play('win'); FX.confetti(at[0], 1, at[2], 50); }
@@ -2800,6 +3082,7 @@ function reward(i, first, stats, note) {
         <p>${rich(note)}</p>
         <button class="btn y big stud" style="max-width:330px;margin-top:12px">${first && doneCount() === 4 ? 'К подарку' : 'В лобби'}</button>`);
     $('#top').append(e);
+    if (first) Voice.say('Кусок кода!', CONFIG.code[i], note); else Voice.say('Ещё раз пройдено', note);
     if (first) {
         setTimeout(() => { Snd.play('slam'); buzz(60); e.classList.add('hit'); }, 620);
         setTimeout(() => Snd.play('rarity', i), 700);
@@ -3010,7 +3293,7 @@ Scenes.obby = {
         buzz(40);
         G.cam.shake = 0.18;
         this.hud();
-        if (this.falls % 2 || this.stuck > 1) UI.toast(this.lines[this.falls % this.lines.length]);
+        if (this.falls % 2 || this.stuck > 1) setTimeout(() => { if (Game.scene === this && this.state === 'play') UI.toast(this.lines[this.falls % this.lines.length]); }, 520); // после «ой!»
         if (this.stuck >= 5) $('#skip', this.e).hidden = false;
     },
 
@@ -3181,7 +3464,7 @@ Scenes.obby = {
         if (this.qid === id) return;
         this.qid = id;
         q.hidden = !r;
-        if (r) { q.innerHTML = `<b>${rich(r.q)}</b><div><span>${rich(r.l)}</span><span>${rich(r.r)}</span></div>`; q.classList.remove('in'); void q.offsetWidth; q.classList.add('in'); }
+        if (r) { Voice.add(r.q); q.innerHTML = `<b>${rich(r.q)}</b><div><span>${rich(r.l)}</span><span>${rich(r.r)}</span></div>`; q.classList.remove('in'); void q.offsetWidth; q.classList.add('in'); }
     },
 
     async win() {
@@ -3476,22 +3759,28 @@ Scenes.quiz = {
             if (q.q.length > 78) p.classList.add('sm');
             const bs = [...z.querySelectorAll('.ans button')];
             this.left = this.max = q.s; this.run = true; this.frozen = 0;
+            // пока Икс читает вопрос, время стоит
+            this.read = Voice.say(q.q) > 0;
+            Voice.done().then(() => { if (!shut) this.read = false; });
             this.tm = $('.tm b', z);
             let shut = false;
             const answer = (k) => {
                 if (shut || !this.alive()) return;
-                shut = true; this.run = false;
+                shut = true; this.run = this.read = false;
+                Voice.stop();
                 const ok = q.any || k === 0;
                 bs.forEach((b) => { const v = +b.dataset.k; b.disabled = true; b.classList.add('lockd'); if (q.any ? v === k : v === 0) b.classList.add('good'); else if (v === k) b.classList.add('bad'); else b.classList.add('dim'); });
                 this.react(ok);
+                const verdict = ok ? pick(['Верно!', 'Точно!', 'Есть!', 'Да!']) : k === -1 ? 'Время!' : 'Мимо';
                 setTimeout(() => {
                     if (!this.alive()) return;
                     $('.help', z).remove();
-                    const box = el('div', 'card why in', `<div class="t ${ok ? 'g' : 'r'}">${ok ? pick(['Верно!', 'Точно!', 'Есть!', 'Да!']) : k === -1 ? 'Время!' : 'Мимо'}</div><p>${rich(q.x)}</p><em>Икс: «${this.quip}»</em>`), go = el('button', 'btn y big stud', 'Дальше');
+                    const box = el('div', 'card why in', `<div class="t ${ok ? 'g' : 'r'}">${verdict}</div><p>${rich(q.x)}</p><em>Икс: «${this.quip}»</em>`), go = el('button', 'btn y big stud', 'Дальше');
                     $('.ans', z).after(box);
                     bs.forEach((b) => { if (b.classList.contains('dim')) b.style.display = 'none'; });
                     box.after(go);
-                    UI.tap(go, () => { this.gag = null; done(); });
+                    UI.tap(go, () => { this.gag = null; Voice.stop(); done(); });
+                    Voice.add(verdict, q.x, this.quip);
                 }, ok ? 950 : 800);
             };
             this.timeout = () => answer(-1);
@@ -3517,7 +3806,7 @@ Scenes.quiz = {
         UI.hush();
         if (ok) {
             this.right++; this.streak++; this.crowd = 1.6;
-            Snd.play('ok'); buzz(20);
+            Snd.play('ok'); Snd.play('clap'); buzz(20);
             const kinds = ['pie', 'trap', 'weight'];
             this.gag = { k: kinds[(this.right - 1) % 3], t: 0, hit: false };
             this.mood = 'win'; this.moodT = 1.8;
@@ -3525,7 +3814,7 @@ Scenes.quiz = {
             FX.confetti(1.5, 1.4, 0.6, 26, 5);
         } else {
             this.hp--; this.streak = 0;
-            Snd.play('no'); setTimeout(() => Snd.play('laugh'), 380); buzz([40, 40, 80]);
+            Snd.play('no'); setTimeout(() => { if (this.alive()) Voice.laugh(); }, 380); buzz([40, 40, 80]);
             this.hearts();
             $('#hp', this.e).classList.add('shake');
             setTimeout(() => { const h = $('#hp', this.e); if (h) h.classList.remove('shake'); }, 400);
@@ -3539,7 +3828,7 @@ Scenes.quiz = {
         $('.qz', this.e).hidden = true;
         this.cr = `${r} ИЗ 10`;
         this.mood = 'dance'; this.moodT = 99;
-        Snd.music(''); Snd.play('win');
+        Snd.music(''); Snd.play('win'); Snd.play('clap');
         for (let i = 0; i < 3; i++) setTimeout(() => { if (this.alive()) FX.confetti(rnd(-2, 2), 1, 0.5, 40, 7); }, i * 400);
         await wait(1500);
         if (!this.alive()) return;
@@ -3558,7 +3847,7 @@ Scenes.quiz = {
         this.moodT -= dt; this.crowd = Math.max(0, this.crowd - dt); this.cat = Math.max(0, this.cat - dt);
         if (this.moodT <= 0 && this.mood !== 'dance') this.mood = '';
         G.cam.shake = Math.max(0, G.cam.shake - dt * 0.8);
-        if (this.run && !this.frozen) {
+        if (this.run && !this.frozen && !this.read) {
             const was = Math.ceil(this.left);
             this.left -= dt;
             if (this.tm) { this.tm.style.transform = `scaleX(${clamp(this.left / this.max, 0, 1)})`; this.tm.classList.toggle('hot', this.left < 7); }
@@ -3571,7 +3860,8 @@ Scenes.quiz = {
             const at = { pie: 0.42, trap: 0.12, weight: 0.4 }[g.k];
             if (!g.hit && g.t > at) {
                 g.hit = true;
-                if (g.k === 'pie') { Snd.play('hit'); Snd.play('land'); FX.burst(-1.45, 1.35, 0.7, 22, { c: ['#ffffff', '#fff1c9', '#ff9fc4'], v: 4, s: 0.2 }); } else if (g.k === 'weight') { Snd.play('slam'); G.cam.shake = 0.22; FX.burst(-1.45, 0.3, 0.4, 16, { c: '#d9c6ff', v: 4 }); } else { Snd.play('whoosh'); }
+                const no = 1 + (Math.floor((this.right - 1) / 3) % 2); // у каждой шутки два варианта, чередуются
+                if (g.k === 'pie') { Snd.play('splat'); Voice.say(`@pie${no}`); FX.burst(-1.45, 1.35, 0.7, 22, { c: ['#ffffff', '#fff1c9', '#ff9fc4'], v: 4, s: 0.2 }); } else if (g.k === 'weight') { Snd.play('slam'); Voice.say(`@squash${no}`); G.cam.shake = 0.22; FX.burst(-1.45, 0.3, 0.4, 16, { c: '#d9c6ff', v: 4 }); } else { Snd.play('fall'); Voice.say(`@fall${no}`); }
             }
             if (g.k === 'trap' && !g.back && g.t > 1.45) { g.back = true; Snd.play('boing'); }
         }
@@ -3595,8 +3885,8 @@ Scenes.quiz = {
             G.push(); G.move(k * 2.4, 5, 0.5); G.rz(k * (0.45 + Math.sin(t * 0.9 + k) * 0.12)); G.cyl(0, 0, 0, 0.3, 0.5, '#2a2f55', { o: 0.04 }); G.cone(0, -2.6, 0, 1.25, 5, '#fff4c8', { a: 0.1, e: 1, f: 2 }); G.pop();
         }
         // ИКС
-        let y = 0, sq = 1, face = tk.who === 'x' ? (tk.busy && (t * 9) % 1 > 0.5 ? 'talk' : tk.face || 'grin') : 'grin', laugh = tk.face === 'laugh';
-        if (this.mood === 'lose') { face = 'laugh'; laugh = true; } else if (this.mood === 'dance' && tk.who !== 'x') face = 'dizzy';
+        let y = 0, sq = 1, face = UI.xface('grin'), laugh = tk.face === 'laugh';
+        if (this.mood === 'lose' && Voice.who !== 'x') { face = 'laugh'; laugh = true; } else if (this.mood === 'dance' && tk.who !== 'x') face = 'dizzy';
         if (g) {
             if (g.k === 'trap') { y = g.t < 0.12 ? 0 : g.t < 1.45 ? -9 * (g.t - 0.12) ** 2 * 2 : g.t < 2 ? Math.sin(((g.t - 1.45) / 0.55) * Math.PI) * 1.7 : 0; if (g.t > 1.45 && g.t < 1.6) y = Math.max(y, -0.5); face = g.t < 2 ? 'shock' : 'angry'; } else if (g.k === 'weight') { sq = g.t < 0.4 ? 1 : g.t < 1.35 ? 0.2 : 0.2 + 0.8 * ease.elastic(clamp((g.t - 1.35) / 0.8, 0, 1)); face = g.t < 0.4 ? 'shock' : g.t < 1.35 ? 'dizzy' : 'angry'; } else face = g.t < 0.42 ? 'grin' : 'shock';
         }
@@ -3742,7 +4032,7 @@ Scenes.safe = {
     enter() {
         const d = Store.d;
         Object.assign(this, { t: 0, low: 0, n: clamp(d.cp.safe || 0, 0, 4), time: d.cp.safeT || 0, bad: d.cp.safeB || 0, hints: 0, spin: 0, spinV: 0, open: 0, opening: false, joy: 0, sad: 0, line: 0, gone: 0, over: false, solving: false });
-        Snd.music('quiz');
+        Snd.music('safe');
         const e = this.e = UI.show(`<div class="top"><button class="btn n ico" id="home" aria-label="В лобби">${I.back}</button><div class="pill" id="num"></div><div class="grow"></div></div><div class="grow"></div><div class="pz" hidden></div>`);
         $('.top', e).append(UI.soundBtn());
         UI.tap($('#home', e), () => Game.go('lobby'));
@@ -3795,11 +4085,11 @@ Scenes.safe = {
         this.opening = true;
         await wait(900);
         if (!this.alive()) return;
-        Snd.play('win'); Snd.play('meow', 0); buzz([40, 40, 100]);
+        Snd.play('win'); buzz([40, 40, 100]);
         for (let i = 0; i < 3; i++) setTimeout(() => { if (this.alive()) FX.confetti(rnd(-1.5, 1.5), 1.5, 1, 36, 6); }, i * 350);
         await wait(1300);
         if (!this.alive()) return;
-        await UI.say([{ w: 'cat', t: 'Мяу.' }, { w: 'cat', t: 'Перевод: я проверял, крепкий ли сейф. Изнутри. Крепкий.' }]);
+        await UI.say([{ w: 'cat', t: 'Мяу.', s: 'meow', auto: 750 }, { w: 'cat', t: 'Перевод: я проверял, крепкий ли сейф. Изнутри. Крепкий.' }]);
         if (!this.alive()) return;
         d.lv.safe = { bad: d.lv.safe ? Math.min(d.lv.safe.bad, this.bad) : this.bad };
         d.time += this.time; d.tries += this.bad;
@@ -3812,12 +4102,14 @@ Scenes.safe = {
     panel(title, text) {
         this.pz.hidden = false;
         this.pz.innerHTML = `<div class="card pnl in"><div class="t">${title}</div><p><span>${rich(text)}</span></p><div class="lb"></div></div>`;
+        Voice.say(Voice.len(title) ? title : `${title} ${text}`);
         return $('.lb', this.pz);
     },
-    /* Комментарий меняется прямо под заголовком, без всплывающих окон */
-    note(t, cls = '') {
+    /* Комментарий меняется прямо под заголовком, без всплывающих окон. say — что озвучить, если текст собран на лету */
+    note(t, cls = '', say = t) {
         const p = $('.pnl > p', this.pz);
         if (!p) return;
+        Voice.say(say);
         p.innerHTML = `<span>${rich(t)}</span>`;
         p.className = cls;
         p.classList.remove('pop2'); void p.offsetWidth; p.classList.add('pop2');
@@ -3856,7 +4148,7 @@ Scenes.safe = {
                 c.classList.add('on'); c.innerHTML = I.check;
                 Snd.play('pick');
                 this.note('Подозрительно хорошо. Ещё одна проверка.');
-                setTimeout(done, 1100);
+                Voice.after(1100).then(done);
             });
             box.addEventListener('contextmenu', (e) => e.preventDefault());
         });
@@ -3882,7 +4174,7 @@ Scenes.safe = {
                     P.forEach((p) => { if (p.ok) p.e.classList.add('yes'); });
                     this.note('Четыре Кеши из четырёх. Да, в коробке тоже он.', 'ok');
                     go.disabled = true; Snd.play('meow', 0);
-                    setTimeout(done, 1900);
+                    Voice.after(1900).then(done);
                     return;
                 }
                 miss++;
@@ -3926,7 +4218,7 @@ Scenes.safe = {
                     if (!p.ok) { x.classList.add('bad'); this.miss(x); return; }
                     x.classList.add('good');
                     Snd.play('gem', 4 - left);
-                    if (--left === 0) setTimeout(done, 1500);
+                    if (--left === 0) Voice.after(1500).then(done);
                 }, '');
                 g.append(x);
             });
@@ -3977,11 +4269,11 @@ Scenes.safe = {
                 if (r.n === 27 && r.d === 1) {
                     box.firstChild.classList.add('good');
                     Snd.play('ok'); buzz(30);
-                    this.note(`${c.e} = 27.<br>${win}`, 'ok');
-                    setTimeout(done, 2700);
+                    this.note(`${c.e} = 27.<br>${win}`, 'ok', win);
+                    Voice.after(2700).then(done);
                 } else {
                     this.miss(box.firstChild);
-                    this.note(`Вышло ${Frac.str(r)}, а нужно 27. Возвращаю числа.`);
+                    this.note(`Вышло ${Frac.str(r)}, а нужно 27. Возвращаю числа.`, '', '@not27');
                     setTimeout(() => { cards = hist[0]; hist = []; stop = false; a = -1; paint(); }, 1500);
                 }
             };
@@ -3998,7 +4290,7 @@ Scenes.safe = {
                 this.hints++;
                 if (!s) { this.note('Отсюда 27 уже не собрать. Нажми «Назад».'); return; }
                 const [i, j, o] = s[0], A = cards[i], B = cards[j];
-                this.note(`Попробуй так: ${joinExpr(o, A, B).e}`);
+                this.note(`Попробуй так: ${joinExpr(o, A, B).e}`, '', '@try');
                 a = i; op = o; paint();
                 box.children[j].classList.add('hintd');
             });
@@ -4353,6 +4645,7 @@ Scenes.arena = {
     dealt(f, d, y) {
         d = Math.round((d * this.power() * (f.dizzy > 0 ? 1.5 : 1)) / 10) * 10;
         f.hp -= d; f.flash = 0.1;
+        if (f === this.boss && d > 700 && !Voice.busy && performance.now() - (this.ow || 0) > 4500) { this.ow = performance.now(); Voice.say(pick(['@hurt1', '@hurt2', '@hurt3'])); }
         FX.num(f.x, y, f.z, String(d), f.dizzy > 0 ? '#ffe45c' : '#ffffff', 0.42 + Math.min(d, 2000) / 6000);
         Snd.play('hit');
         const h = this.h, was = h.sup;
@@ -4423,6 +4716,7 @@ Scenes.arena = {
         this.wipe(); this.boss = null; this.hold = false; this.planeOn = 0; this.near = 0;
         this.build(s.w > 2);
         this.save(); this.head();
+        Snd.music(s.w > 2 ? 'boss' : 'fight');
         if (s.w > 2) { this.bossIn(); return; }
         UI.banner(`Волна ${s.w + 1}`, WAVES[s.w].n);
         this.later(1.1, () => { this.packs = WAVES[s.w].p.map((p) => p.slice()); this.pack(); });
@@ -4437,6 +4731,10 @@ Scenes.arena = {
         this.hold = true;
         const k = await this.perk();
         if (!this.alive()) return;
+        // даём дослушать, что именно она взяла
+        Voice.say(PERKS.find((p) => p.k === k).n);
+        await Promise.race([Voice.done(), wait(3200)]);
+        if (!this.alive()) return;
         s.pk.push(k); s.w++; s.boost = 0;
         const h = this.h;
         h.max = 4200 + (this.has('add') ? 1200 : 0); h.hp = h.max; h.ammo = 3;
@@ -4447,6 +4745,7 @@ Scenes.arena = {
         return new Promise((done) => {
             const e = el('div', 'shade', `<div class="t y pop" style="font-size:40px">Усиление</div><p>Выбери одно. Работает до конца уровня.</p><div class="perks">${shuffle(PERKS.filter((p) => !this.has(p.k))).slice(0, 3).map((p, i) => `<button class="in" data-k="${p.k}" style="animation-delay:${0.1 + i * 0.09}s"><b>${p.s === '√' ? I.root : rich(p.s)}</b><span><i>${p.n}</i>${p.d}</span></button>`).join('')}</div>`);
             $('#top').append(e);
+            Voice.say('Усиление');
             e.querySelectorAll('button').forEach((b) => UI.tap(b, () => { e.remove(); Snd.play('ready'); done(b.dataset.k); }, 'pick'));
         });
     },
@@ -4456,30 +4755,33 @@ Scenes.arena = {
         const env = G.makeEnv({ sun: [0.4, 0.8, 0.7], fog0: 60, fog1: 90, shR: 3, focus: [0, 1, 0] }), L = Store.d.look;
         const e = el('div', 'shade guns', '<div class="t y pop" style="font-size:38px">Выбери оружие</div><p>Всё из обычного пенала. Почти.</p><div class="gl"></div>');
         const go = el('button', 'btn y big stud', 'В бой!');
+        Voice.say('Выбери оружие');
         const list = $('.gl', e), pickGun = (i) => { this.s.gun = i; [...list.children].forEach((x, k) => x.classList.toggle('on', k === i)); };
         GUNS.forEach((g, i) => {
             const b = el('button', 'in', `<span><b>${g.n}</b>${g.d}<em>${['Урон', 'Дальность', 'Темп'].map((n, k) => `<u>${n}<i style="--v:${g.bars[k] * 20}%"></i></u>`).join('')}</em></span>`);
             b.style.animationDelay = `${0.08 + i * 0.08}s`;
             b.prepend(G.snap(200, 200, env, { eye: [2.1, 1.9, 4.3], tgt: [0.1, 1.12, 0], fov: 32 }, () => hero(L, { t: 1.5, aim: 1, yaw: 0.35, hold: () => weapon(i) })));
-            UI.tap(b, () => pickGun(i), 'pick');
+            UI.tap(b, () => { pickGun(i); Voice.say(g.n); }, 'pick');
             list.append(b);
         });
         e.append(go);
         $('#top').append(e);
         pickGun(this.s.gun);
-        UI.tap(go, () => { e.remove(); this.save(); this.stage(); });
+        UI.tap(go, () => { e.remove(); this.save(); Voice.say('В бой!'); this.stage(); });
     },
     async knock() {
         const h = this.h, s = this.s;
         h.hp = 0; h.dead = 0.001;
         s.ko++; s.boost = Math.min(6, s.boost + 1); s.t = this.s.t;
         this.save(); this.head();
-        Snd.play('oof'); setTimeout(() => Snd.play('laugh'), 500); buzz([60, 40, 120]);
+        Snd.play('oof'); setTimeout(() => { if (this.alive()) Voice.laugh(); }, 500); buzz([60, 40, 120]);
         G.cam.shake = 0.3;
         await wait(1500);
         if (!this.alive()) return;
         this.hold = true;
-        const i = await UI.ask('Нокаут', `${pick(['Икс делает вид, что так и планировал.', 'Подорожник приложен. Подорожник не помог.', 'Бывает. Даже ноль иногда делят на ноль.'])}<br>Держи поправку: урон +${s.boost * 20}%.`, [['Ещё раз', 'y'], ['Другое оружие', 'n']], 'r');
+        const why = pick(['Икс делает вид, что так и планировал.', 'Подорожник приложен. Подорожник не помог.', 'Бывает. Даже ноль иногда делят на ноль.']);
+        Voice.soon(why);
+        const i = await UI.ask('Нокаут', `${why}<br>Держи поправку: урон +${s.boost * 20}%.`, [['Ещё раз', 'y'], ['Другое оружие', 'n']], 'r');
         if (!this.alive()) return;
         this.spawnHero();
         if (i === 1) { this.wipe(); this.boss = null; this.choose(); } else this.stage();
@@ -4600,6 +4902,7 @@ Scenes.arena = {
         e.classList.remove('in'); void e.offsetWidth; e.classList.add('in');
         this.head();
         Snd.play('pop');
+        Voice.add(q.q);
     },
     answer(c) {
         const b = this.boss;
@@ -4622,11 +4925,13 @@ Scenes.arena = {
         b.shield = false; b.ph++; b.step = 0; b.dizzy = 3.4;
         this.s.ph = b.ph; this.save();
         UI.banner('Щит разбит!', 'Бей, пока кружится голова', 'g');
-        this.later(3.2, () => this.bossSay(b.ph > 1 ? 'Ладно! Лазеры! Прячься за стены, если успеешь.' : 'Ай! Кто так быстро решает?!'));
+        const ph = b.ph;
+        this.later(3.2, () => { if (b.ph === ph && b.act !== 'shield' && b.act !== 'last') this.bossSay(ph > 1 ? 'Ладно! Лазеры! Прячься за стены, если успеешь.' : 'Ай! Кто так быстро решает?!'); });
     },
     /* Пока на экране уравнение, реплика встаёт в его карточку, чтобы не закрывать поле */
     bossSay(t) {
         const q = $('.q', this.e), s = `ИКС: «${t}»`;
+        Voice.say(t);
         if (!q.hidden) { $('p', q).textContent = s; return; }
         UI.toast(s, Math.max(120, Math.round(G.h * 0.2)));
     },
@@ -4637,7 +4942,8 @@ Scenes.arena = {
         this.won = true; this.near = 1; b.boom = 0.001; this.crystals = [];
         this.head();
         $('#pads').innerHTML = '';
-        Snd.music(''); Snd.play('boom'); Snd.play('oof'); buzz([80, 40, 160]);
+        Snd.music(''); Snd.play('boom'); buzz([80, 40, 160]);
+        if (!Voice.say('@fall1')) Snd.play('oof');
         G.cam.shake = 0.45;
         FX.flash(b.x, 1.4, b.z, 12, '#ffffff', 0.4); FX.burst(b.x, 1.2, b.z, 60, { c: ['#ff3b4e', '#ffcf1f', '#ffffff'], v: 11, s: 0.3 });
         await wait(700);
@@ -4979,7 +5285,7 @@ Object.assign(Scenes.arena, {
                 G.pop();
             }
         }
-        const face = say ? (tk.busy && (t * 9) % 1 > 0.5 ? 'talk' : tk.face || 'grin') : b.nice ? 'nice' : b.face;
+        const face = UI.xface(b.nice && !say ? 'nice' : say ? 'grin' : b.face);
         G.push(); G.move(b.x, b.y, b.z); G.scale(1.12);
         if (!(b.boom > 1.3)) xman({ t, yaw: b.yaw, face, laugh: face === 'laugh' && !this.hold, c: b.flash > 0 ? '#ffffff' : '#ff3b4e', boom: b.boom || 0, rz: !b.nice && (b.dizzy > 0 || b.act === 'last') ? Math.sin(t * 5) * 0.14 : 0, rx: b.act === 'dash' && b.t > b.T ? 0.35 : 0, arms: b.act === 'cross' || b.act === 'star' || b.act === 'fan' ? [Math.sin(t * 18) * 0.2, -Math.sin(t * 18) * 0.2] : undefined });
         G.pop();
@@ -5004,7 +5310,7 @@ Scenes.finale = {
     enter() {
         const done = Store.d.gift;
         Object.assign(this, { t: 0, n: -1, hop: 0, last: 0, open: done ? 1 : 0, opening: done, cat: done ? 1 : 0, party: done ? 1 : 0, low: 0, over: false, panel: null, hue: G.col('#ffd76b') });
-        Snd.music('lobby');
+        Snd.music(done ? 'party' : 'lobby');
         if (done) this.ticket(false); else this.box();
     },
     leave() { this.over = true; },
@@ -5014,6 +5320,7 @@ Scenes.finale = {
         const e = this.e = UI.show('<div class="top"><div class="grow"></div></div><div class="rar"><div class="t pop">Подарок</div><p>Жми на коробку.</p></div><div class="grow"></div><div class="panelx"></div>');
         $('.top', e).append(UI.soundBtn());
         this.panel = $('.panelx', e);
+        Voice.say('Подарок');
         e.addEventListener('pointerdown', (ev) => { if (!ev.target.closest('button')) { Snd.unlock(); this.hit(); } });
         this.key = (ev) => { if ((ev.code === 'Space' || ev.code === 'Enter') && !ev.repeat && this.alive() && !this.opening) this.hit(); };
         addEventListener('keydown', this.key);
@@ -5029,6 +5336,7 @@ Scenes.finale = {
         FX.ring(0, 0.1, 0.4, 2 + k * 0.4, c, 0.5); FX.burst(0, 1.2, 0.4, 14 + k * 7, { c: [c, '#ffffff'], v: 4 + k, s: 0.16 });
         if (k === 5) FX.confetti(0, 1.5, 0.5, 60, 8);
         const r = $('.rar', this.e);
+        Voice.say(name);
         r.innerHTML = `<div class="t pop ${k === 5 ? 'rainbow' : ''}" style="color:${c}">${name}</div><p class="in">${text}</p>`;
     },
     async unbox() {
@@ -5040,25 +5348,29 @@ Scenes.finale = {
         for (let i = 0; i < 5; i++) setTimeout(() => { if (this.alive()) FX.confetti(rnd(-1, 1), 1.6, 0.4, 44, 9); }, i * 260);
         await wait(1500);
         if (!this.alive()) return;
-        this.cat = 0.001; Snd.play('boing'); Snd.play('meow', 0);
+        this.cat = 0.001; Snd.play('boing');
         await wait(1100);
         if (!this.alive()) return;
-        await UI.say([{ w: 'cat', t: 'Мяу.' }, { w: 'cat', t: 'Перевод: тут лежали пельмени. Двадцать семь штук. Лежали.' }, { w: 'cat', t: '…', s: 'burp' }, { w: 'cat', t: 'Перевод: ладно, это был я. И я не жалею.' }]);
+        await UI.say([{ w: 'cat', t: 'Мяу.', s: 'meow', auto: 750 }, { w: 'cat', t: 'Перевод: тут лежали пельмени. Двадцать семь штук. Лежали.' }, { w: 'cat', t: '…', s: 'burp', auto: 900 }, { w: 'cat', t: 'Перевод: ладно, это был я. И я не жалею.' }]);
         if (!this.alive()) return;
         Store.d.gift = true;
         Store.save();
         await this.phrase();
         if (!this.alive()) return;
         this.party = 1;
-        Snd.music('lobby');
+        Snd.music('party');
         this.ticket(true);
     },
-    /* Вся фраза собирается по слову */
+    /* Вся фраза собирается по слову. С голосом следующее слово падает, когда предыдущее отзвучало */
     phrase() {
         return new Promise((done) => {
-            const e = el('div', 'shade phr', `<div class="t c" style="font-size:36px">Код собран</div>${CONFIG.code.map((w, i) => `<b style="animation-delay:${0.35 + i * 0.42}s;--r:${(i % 2 ? 1 : -1) * 1.6}deg">${esc(w)}</b>`).join('')}`);
+            const at = [];
+            let t = Math.max(560, Voice.len('Код собран') * 1000 + 200);
+            for (const w of CONFIG.code) { at.push(t); t += Math.max(420, Voice.len(w) * 1000 + 90); }
+            Voice.say('Код собран');
+            const e = el('div', 'shade phr', `<div class="t c" style="font-size:36px">Код собран</div>${CONFIG.code.map((w, i) => `<b style="animation-delay:${(at[i] - 210) / 1000}s;--r:${(i % 2 ? 1 : -1) * 1.6}deg">${esc(w)}</b>`).join('')}`);
             $('#top').append(e);
-            CONFIG.code.forEach((_, i) => setTimeout(() => { if (this.alive()) { Snd.play('slam'); Snd.play('rarity', i); buzz(40); } }, 560 + i * 420));
+            CONFIG.code.forEach((w, i) => setTimeout(() => { if (this.alive()) { Snd.play('slam', 0.8); Snd.play('rarity', i, 0.65); Voice.say(w); buzz(40); } }, at[i]));
             setTimeout(() => {
                 if (!this.alive()) return;
                 Snd.play('win');
@@ -5066,7 +5378,7 @@ Scenes.finale = {
                 b.style.maxWidth = '330px';
                 e.append(b);
                 UI.tap(b, () => { e.remove(); done(); });
-            }, 900 + CONFIG.code.length * 420);
+            }, t + 340);
         });
     },
 
@@ -5078,9 +5390,11 @@ Scenes.finale = {
             <div class="cd">${esc(low)}</div>
             <div class="bd">${BADGES.map(([k, ic], i) => `<button data-b="${i}" class="${d.badges[k] ? 'has' : ''}" aria-label="Значок">${I[ic]}</button>`).join('')}<em>${fmtTime(d.time)}<small>в пути</small></em><em>${d.tries}<small>${plural(d.tries, 'попытка', 'попытки', 'попыток')} мимо</small></em></div></div>
             <p class="who">Отправь код ${esc(CONFIG.giver || 'тому, кто дал тебе QR')}. По нему выдают настоящий подарок.</p>
-            <button class="btn g big" id="send">${I.send}Отправить код</button>${CONFIG.sign ? `<p class="sg">${esc(CONFIG.sign)}</p>` : ''}</div>`);
+            <button class="btn g big" id="send">${I.send}Отправить код</button>${CONFIG.sign ? `<p class="sg">${esc(CONFIG.sign)}</p>` : ''}
+            <p class="cr">Озвучка: Built with Fish Audio</p></div>`);
         $('.top', e).append(UI.soundBtn());
         this.panel = $('.fin', e);
+        if (fresh) Voice.say(CONFIG.finalTitle, $('.who', e).textContent);
         const env = G.makeEnv({ sun: [0.4, 0.8, 0.7], fog0: 60, fog1: 90, shR: 3, focus: [0, 1, 0] });
         $('.hd i', e).append(G.snap(208, 208, env, { eye: [0.5, 2.1, 4.1], tgt: [0, 1.72, 0], fov: 30 }, () => hero(d.look, { t: 1, face: 'happy', wave: 1 })));
         UI.tap($('#home', e), () => Game.go('lobby'));
@@ -5174,6 +5488,7 @@ const Game = {
     },
     set(name, arg) {
         if (this.scene && this.scene.leave) this.scene.leave();
+        Voice.stop();
         UI.clear();
         FX.clear();
         Perf.reset();
@@ -5189,6 +5504,7 @@ const Game = {
     async pause() {
         if (this.paused || this.busy || !this.scene.pausable) return;
         this.paused = true;
+        Voice.stop();
         const s = this.scene;
         const i = await UI.ask('Пауза', '', [['Дальше', 'y'], [Snd.on ? 'Выключить звук' : 'Включить звук', 'n'], ['В лобби', 'n']]);
         if (this.scene !== s) return;
@@ -5256,8 +5572,12 @@ async function boot() {
         return;
     }
     $('#gl').addEventListener('webglcontextrestored', () => G.redrawText());
+    // первое, что она услышит, грузим, пока «ищем Икса»; остальное подтянется по ходу игры
+    const first = Pack.want(d.intro ? ['fx', 'v-main', 'm-lobby'] : ['fx', 'v-intro', 'm-sneak'], d.intro ? 700 : 7000);
     if (!d.intro) { await wait(350); step(99, 'Ищем Икса… 99%'); await wait(1100); msg.textContent = 'Не нашли. Ладно, сама найдёшь.'; await wait(900); }
+    await first;
     step(100);
+    Pack.want(['v-main', 'm-lobby']);
     Game.set(!d.intro ? 'intro' : !d.dressed ? 'editor' : 'lobby', { first: true });
     requestAnimationFrame(frame);
     await wait(120);
